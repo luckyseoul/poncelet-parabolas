@@ -1,0 +1,358 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=0.88in,right=0.88in,top=0.9in,bottom=0.85in,headsep=0.3in,footskip=0.45in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{xurl}
+\usepackage{graphicx}
+\definecolor{navy}{HTML}{103449}
+\definecolor{teal}{HTML}{006862}
+\definecolor{boxbg}{HTML}{EAF6F3}
+\definecolor{pale}{HTML}{B8CFD3}
+\definecolor{slate}{HTML}{496779}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=teal,urlcolor=teal,pdfauthor={Nicholas Perry},pdftitle={Two conjectures and seven challenges on Poncelet parabolas}]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.42em}
+\linespread{0.985}
+\setlength{\emergencystretch}{1.3em}
+
+\titleformat{\section}{\color{navy}\sffamily\LARGE\bfseries}{\thesection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{0.9em}{0.5em}
+\newcommand{\head}[1]{\par\needspace{4\baselineskip}\vspace{0.35em}{\color{navy}\sffamily\bfseries #1}\par\vspace{-0.15em}}
+\newcommand{\lab}[1]{\textcolor{teal}{\textbf{#1}}\enspace}
+\newcommand{\src}[1]{\par{\small\color{slate}#1\par}}
+\newtcolorbox{thmbox}{colback=boxbg,colframe=boxbg,boxrule=0pt,arc=0pt,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,before skip=0.7em,after skip=0.7em}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\setlength{\headheight}{22pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\textcolor{navy}{\textbf{Plane geometry}\quad Poncelet parabolas}}
+\fancyhead[R]{\small\sffamily\textcolor{slate}{Research draft\quad 17 December 2026}}
+\fancyfoot[L]{\small\sffamily\textcolor{slate}{Nicholas Perry}}
+\fancyfoot[R]{\small\sffamily\textcolor{navy}{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height 0.4pt\hfill}}
+
+\newcommand{\NN}{\mathbb N}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\cj}[1]{\overline{#1}}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+
+\begin{document}
+{\raggedright\color{navy}\sffamily\bfseries\fontsize{24}{28}\selectfont Two conjectures and seven challenges\\ on Poncelet parabolas\par}
+\vspace{0.6em}
+Nicholas Perry\qquad\href{https://orcid.org/0009-0006-4412-4445}{ORCID 0009-0006-4412-4445}\hfill Independent researcher, Council Bluffs, Iowa
+\vspace{0.3em}
+
+\lab{Abstract.}Let a triangle slide with its vertices on a circle and its sides tangent to a fixed, strictly nested ellipse. We prove that the Simson lines for each fixed circle point meet at a point tracing a concentric ellipse, and that the directrices of the circumparabolas from a fixed tangent envelop a parabola. These are Conjectures~1 and~2 of Reznik and Garcia~[1]. We also give explicit loci for Challenges~1--7. We take closures at isolated degeneracies.
+
+\begin{center}
+\includegraphics[width=\linewidth]{figures/fig1_simson_directrix.pdf}
+\end{center}
+\src{Both panels use $f=.62+.16i$, $g=.21+.25i$, $p=1$. Left, the red locus of $W$ and the green caustic share the center $M$; gray lines are Simson lines of $p$. Right, gray directrices touch the red envelope; the green one touches it at $D$. The envelope has focus $F_*$.}
+
+\section{The triangle parameter}
+
+Identify the plane with $\mathbb C$ and normalize the outer circle to $|z|=1$. Write $f,g$ for the inner foci, $S=f+g$, $P=fg$, $M=S/2$. If $a,b,c$ are the vertices and $\lambda=abc$, then [2, Eq.~(3.1)]; see also [4, Thm.~1],
+\begin{equation}\label{eq:xy}
+x=a+b+c=S+\lambda\cj P,\qquad y=ab+bc+ca=P+\lambda\cj S .
+\end{equation}
+Indeed the foci are isogonal. Reflecting $f$ in the two tangents from $a$ gives points at equal distances from $a$ and at the major axis length from $g$. They are symmetric about $ag$, giving isogonality. For any isogonal pair $z,w$ the ratio $(z-a)(w-a)/[(b-a)(c-a)]$ is real. Conjugating gives $(z-a)(w-a)=bc(1-a\cj z)(1-a\cj w)$. Multiplying by $a$ gives a monic cubic with roots $a,b,c$, proving \eqref{eq:xy} with $z,w$ in place of $f,g$. As $a$ traverses the circle, the Blaschke product $\lambda=a(a-f)(a-g)/[(1-\cj f a)(1-\cj g a)]$ of [5] has winding number three, so all unit $\lambda$ occur.
+
+\section{Conjecture 1: the common point}
+
+\begin{thmbox}
+\lab{Theorem 1 (Conjecture 1 of [1]).}For $|p|=1$, the Simson lines of $p$ with respect to all triangles of the family pass through
+\[
+W=\tfrac12\bigl(S+p-P/p\bigr).
+\]
+As $p$ moves on the circle, $W$ traces an ellipse centered at $M$ with semiaxes $(1\pm|P|)/2$, a circle when $P=0$.
+\end{thmbox}
+
+For $|p|=1$ the perpendicular foot on $ab$ is $t=(a+b+p-ab/p)/2$. By \eqref{eq:xy} all three feet satisfy
+\[
+2(t-\lambda\cj t/p)=x+p-y/p-\lambda/p^2=2(W-\lambda\cj W/p).
+\]
+These Simson lines have unit direction squared $\lambda/p$, hence form a full pencil. The projection of $p$ onto each line traces the circle of diameter $pW$, since $2p(p-W)=(p-f)(p-g)\neq0$. This proves Observation~15 of [1], including the antipodal property. In the inparabola construction, reflecting $p$ across each side doubles the corresponding foot about $p$. The three images lie on the directrix, so the Simson line is the vertex tangent and the projection is the vertex.
+
+As $p$ varies, $W$ traces an ellipse centered at $M$ with semiaxes $(1\pm|P|)/2$, by rotating the parameter to make the coefficients real. This includes the circular case. \hfill$\square$
+
+\section{Conjecture 2: the directrix envelope}
+
+Fix a tangent to the outer circle at $p$. For each triangle reflect the lines from its vertices to a point $w$ of the tangent in the respective angle bisectors. The resulting intersection $z$ is the isogonal conjugate of $w$. As $w$ varies, $z$ sweeps a parabola through the three vertices. We show that the directrices of these parabolas are exactly the tangents of a single parabola.
+
+\begin{thmbox}
+\lab{Theorem 2 (Conjecture 2 of [1]).}For every family inscribed in the circle and every tangent to the circle, the directrices of the isogonal circumparabolas are exactly the tangents of one nondegenerate parabola, given explicitly in \eqref{eq:env}.
+\end{thmbox}
+
+\head{From the tangent to the moving parabola}
+First rotate all coordinates by $1/p$ so that $p=1$. In this frame write $w=1+it$, $s=1/t$. Solving $z+w+\lambda\cj z\cj w=x$ and its conjugate gives
+\[
+z=\frac{x-w-y\cj w+\lambda\cj w^{\,2}}{1-|w|^2}.
+\]
+Choose $\omega^2=\lambda$, $n=i\omega$. Use the real dot product $a\cdot b=\Re(\cj a b)$ and set
+\[
+\delta=(1-f)(1-g),\qquad \zeta=\delta+2(1-P),\qquad T=n\cdot\delta,\qquad U=n\cdot(i\zeta).
+\]
+Substitution gives the parametrization
+\begin{equation}\label{eq:param}
+z/\omega=\omega+(T+iU)s+2iTs^2 .
+\end{equation}
+Indeed $1-x+y-\lambda=\delta-\lambda\cj\delta=2i\omega T$ and $i(1-y+2\lambda)=\omega(T+iU)$. Thus $T=0$ exactly when $1$ is a vertex, the sole excluded triangle. Each sideline meets the original tangent projectively and maps to its opposite vertex, so \eqref{eq:param} includes the three vertices by closure.
+
+In coordinates $z/\omega$, completing the square gives vertex $\omega-U/4-iU^2/(8T)$ and signed focal length $T/8$. Since $n\cdot1=-\Im\omega$, the directrix has equation
+\begin{equation}\label{eq:dir}
+n\cdot(z+1)=-(T^2+U^2)/(8T).
+\end{equation}
+
+\head{Every tangent occurs}
+Set $e=\delta/|\delta|$, $k=|\delta|/8$, and
+\[
+u+iv=\zeta/\delta=1+\frac{1+f}{1-f}+\frac{1+g}{1-g}.
+\]
+Both fractions have positive real part, so $u>1$. In the frame $X+iY=(z+1)/e$, put $h=\Im(n/e)/\Re(n/e)$. Then $U/T=uh-v$ and \eqref{eq:dir} becomes
+\[
+X+hY=-k\bigl[1+(uh-v)^2\bigr].
+\]
+Write $X_0=-k(1+v^2)$, $Y_0=2kuv$, $L=ku^2>0$. As $\lambda$ varies, $n$ visits every unoriented normal except $T=0$, giving every real $h$. The line touches
+\begin{equation}\label{eq:env}
+(Y-Y_0)^2=4L(X-X_0)\qquad\text{at}\qquad (X_0+Lh^2,\;Y_0-2Lh).
+\end{equation}
+This proves the full envelope, including nondegeneracy. \hfill$\square$
+
+The tangent at $p$ stays fixed. If the remark on cubic directrix envelopes after Theorem~7 in [3] is read as referring to this family, the explicit tangency above corrects it.
+
+\section{Challenge 5: where the focus goes}
+
+\begin{thmbox}
+\lab{Theorem 3 (Challenge 5 of [1]).}The focus of the envelope in Theorem~2 is
+\begin{equation}\label{eq:focus}
+F_*(p)=M+\frac{(f-g)^2\,p}{2(p-f)(p-g)}.
+\end{equation}
+As $p$ moves on the circle, $F_*$ is a single point when $f=g$, traces a circle when exactly one focus is $0$, and traces an irreducible quartic otherwise.
+\end{thmbox}
+
+The focus is $-1+e(X_0+L+iY_0)=-1+\delta[(u+iv)^2-1]/8$. Restoring the original coordinates gives \eqref{eq:focus}. The next paragraphs give the geometric reason for the three cases.
+
+\head{The reciprocal ellipse behind \eqref{eq:focus}}
+The bicentric concurrence result is [3, Thm.~4]. For a general inner ellipse, in \eqref{eq:param} the axes all satisfy $\Re(z/\omega)=\Re\omega-U/4$. This is the projection of the fixed point $1-\zeta/4$ onto $\omega$. Undoing the rotation, all axes for a given $p$ pass through $A(p)$, where
+\[
+A(p)=\frac{p+S+P/p}{4},\qquad \bigl(F_*(p)-M\bigr)\bigl(A(p)-M\bigr)=(f-g)^2/8 .
+\]
+The product is complex. The curve $A-M$ is an ellipse with semiaxes $(1\pm|P|)/4$ avoiding zero, since $4p(A-M)=(p-f)(p-g)$. This proves the point and circle cases of \eqref{eq:focus}.
+
+If $P\neq0$ and $f\neq g$, substitute the reciprocal relation in the equation of this noncircular ellipse. In independent coordinates $z,\cj z$ centered at $M$, clearing $z^2\cj z^{\,2}$ gives degree four since the original constant term is nonzero. Neither variable divides the result because both pure square terms of a noncircular ellipse are nonzero. The equation is irreducible over $\mathbb C$ since reciprocation is an automorphism in Laurent coordinates and the original conic is irreducible. Formula \eqref{eq:focus} specifies the traced locus without the extra point $M$ introduced by clearing denominators. \hfill$\square$
+
+\section{Challenges 3 and 4: two rational sextics}
+
+Now let $f=g=c$ and rotate so $0\le c<1$ is real. For a fixed $p$, the moving circumparabola's focus traces a line [3]; see [1, Thm.~2].
+
+\begin{thmbox}
+\lab{Theorem 4 (Challenges 3 and 4 of [1]).}In the bicentric family with $0<c<1$, the envelope of the focus lines over all tangents, and the locus of their intersections with the tangents, are both rational curves of degree six. For $c=0$ the envelope is a circle of radius $7/8$ and the intersection is at infinity.
+\end{thmbox}
+
+The unit normal $E$ and signed offset $H$ of the focus line are
+\begin{equation}\label{eq:line}
+E=\frac{p-c}{1-cp},\qquad H=-1+\frac{|p-c|^2}{8},\qquad E\cdot z=H.
+\end{equation}
+To see this, return briefly to the $p=1$ frame with inner center $c'=c/p$. By \eqref{eq:param} the focus is $C=-n^2+n(T+iU)^2/(8T)$. Hence
+\[
+C/e=\frac{-e(1+ih)+k[1+i(uh-v)]^2}{1-ih}=-e+k(1-iv)^2-iku^2h .
+\]
+Indeed $u+1+iv=4/(1-c')$ implies $k(1+u-iv)^2=2e$ and $\Re e=1-kv^2$. The real part is $-1+k$ and the imaginary part covers $\mathbb R$. Rotating back gives \eqref{eq:line}.
+
+Write $K=(1-c^2)^2/8$. Then $H=-1+K/|1+cE|^2$. The envelope of \eqref{eq:line}, with $E=e^{i\theta}$, is $E(H+i\,dH/d\theta)$. Its parametrization and the intersection with the original tangent $p\cdot z=1$ are respectively
+\[
+Z(E)=-E+\frac{KE^3(1+c^2+2cE)}{(E+c)^2(1+cE)^2},\qquad B(p)=\frac{2pE(pH-E)}{p^2-E^2}.
+\]
+For $c=0$ the envelope is a circle of radius $7/8$ and there is no finite intersection. For $c>0$ the parallel cases are $p=\pm1$.
+
+\head{Degrees for $0<c<1$}
+For a rational function $R$ here, the complexified plane coordinates are $R(t),R(1/t)$. Their maximum pole orders sum to the degree of a generic line pullback. For $Z$ these are two at $-c,-1/c$ and one at $0,\infty$. A generic smooth point recovers the normal up to sign. Opposite normals give distinct lines since $H<0$ on the real circle, hence $H(E)+H(-E)$ is generically nonzero even over $\mathbb C$. Thus $Z$ has degree six.
+
+For $B$ the joint poles are simple at $0,\infty,\pm1$ and the two roots of $2p-cp^2-c$. At the latter $E=-p$ and $H+1=(c^2-1)/8\neq0$. If generically repeated, the other parameter $q$ would satisfy $B=2pq/(p+q)$ by intersecting the two circle tangents. Then $q=pB/(2p-B)$ is a rational involution, hence M\"obius. This would give $B$ at most two poles, whereas it has five. Thus this curve too has degree six. \hfill$\square$
+
+\section{Challenge 6: two quartics of centers}
+
+For a tangent at $p$, let $\Pi$ be the perspector of the circumparabola, the point where each vertex joins the intersection of the other two vertex tangents. The challenge asks for the path of the center of the $\Pi$-locus as $p$ varies.
+
+\begin{thmbox}
+\lab{Theorem 5 (Challenge 6 of [1]).}In the bicentric and MacBeath families the path of the center is a smooth oval of a rational quartic, given by \eqref{eq:C} and \eqref{eq:partial}, except in the equilateral limit, where it is a circle. In the Brocard family it is an ellipse with semiaxes $(1\pm\rho^2)/(2D_0)$ centered at $(f+g)/3$, in the notation of the Brocard paragraph below.
+\end{thmbox}
+
+\head{A formula for the perspector}
+Rotate the original foci to $(r,r)$ for the bicentric family or $(r,0)$ for MacBeath, $0<r<1$. Then divide all coordinates by $p$ to make the tangent point $1$. Use $x,y,\lambda$ of \eqref{eq:xy} in this local frame. In barycentric coordinates $(\alpha,\beta,\gamma)$ the isogonal map replaces each coordinate by the opposite side squared divided by that coordinate, by the sine rule. Applying this to the tangent gives
+\[
+U\beta\gamma+V\gamma\alpha+W\alpha\beta=0,\qquad U=(b-c)^2(a-1)^2=\lambda|b-c|^2|a-1|^2
+\]
+with $V,W$ cyclic. The last two vertex tangents meet at $(-U:V:W)$, so the perspector is $(U:V:W)$. Write $\Pi=N/(2D)$ locally. Symmetric expansion gives
+\[
+\begin{aligned}
+2D&=U+V+W=2\bigl(x^2-3y-xy+9\lambda+y^2-3x\lambda\bigr),\\
+N&=aU+bV+cW=xy-9\lambda+12x\lambda-4y^2+xy^2-4x^2\lambda+3y\lambda .
+\end{aligned}
+\]
+Substitute $x=S/p+\lambda p^2\cj P$, $y=P/p^2+\lambda p\cj S$, using $S,P$ before the division by $p$. The cubic coefficient of $N$ is $p^4\cj P(\cj f-\cj g)^2=0$ here. Write the coefficient rows in ascending powers of $\lambda$ as $D=(d,e,\cj d)$ and $N=(u,w,t)$. Since $D/\lambda>0$, $e>2|d|$.
+
+Dividing both by $\lambda$ makes the ratio a projective image of the unit circle. For $v=r^2$, $s=p+1/p$, the determinant of the rows $(u,w,t)$, $(d,e,\cj d)$, $(\cj t,\cj w,\cj u)$ expands to
+\[
+\begin{cases}
+v(v-9)(2rs-v-3)^2 & \text{MacBeath},\\
+2v(v-9)(v-1)^3(rs-2)(rs+v-3)^2 & \text{bicentric}.
+\end{cases}
+\]
+Neither vanishes for $-2\le s\le2$. Thus the bounded image is a nondegenerate ellipse. Its center is the image of the pole of the denominator line with respect to the parameter conic $z_0z_2=z_1^2$. That pole is $(-2\cj d,e,-2d)$, so in the original frame the center is
+\begin{equation}\label{eq:C}
+C(p)=p\,\frac{ew-2\cj du-2dt}{2(e^2-4|d|^2)} .
+\end{equation}
+
+\head{Why the pole gives the center}
+The parameter conic above consists of $(1:\lambda:\lambda^2)$. Its polar line at $(u_0,u_1,u_2)$ has coefficients $(u_2,-2u_1,u_0)$. Thus the point used in \eqref{eq:C} has polar line $D=0$, which maps to infinity. The pole of the line at infinity of an ellipse is its center, as is seen immediately in centered axes.
+
+\head{An explicit real parametrization}
+Let $p=e^{i\theta}$, $s=2\cos\theta$. For either family, partial fractions of \eqref{eq:C} give
+\begin{equation}\label{eq:partial}
+2C(p)=K_0+\sum_{j=1}^{2}\frac{A_j+2iB_j\sin\theta}{s-h_j},
+\end{equation}
+with the real constants below, in order $j=1,2$. The case $r=0$ follows directly by setting $x=y=0$ in the symmetric sums. Both families are then equilateral and $\Pi$ is fixed at $-p/2$ for each tangent, tracing a circle as $p$ varies.
+
+\begin{center}
+\renewcommand{\arraystretch}{2.1}
+\begin{tabular}{@{}l>{$}c<{$}>{$}c<{$}@{}}
+\toprule
+ & \text{MacBeath} & \text{Bicentric}\\
+\midrule
+$K_0$ & \dfrac{v+3}{2r} & \dfrac{2v^3-17v^2+36v+27}{12r(3-v)}\\
+$h_1,\ h_2$ & \dfrac{3-v}{r},\ \dfrac{v+9}{3r} & \dfrac{v+3}{2r},\ \dfrac{v^2-2v+9}{2r(3-v)}\\
+$A_1,\ A_2$ & \dfrac{(9-v)(1-v)}{4v},\ \dfrac{(9-v)^2}{36v} & \dfrac{(9-v)(1-v)^2}{16v},\ \dfrac{(9-v)^2(1-v)^2(v+3)}{48v(3-v)^2}\\
+$B_1,\ B_2$ & \dfrac{3(1-v)}{4r},\ \dfrac{9-v}{12r} & \dfrac{(1-v)(3-v)}{8r},\ \dfrac{(9-v)(1-v)}{24r}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Degrees}
+Both poles are distinct and exceed two. All residues $A_j,B_j$ are positive. Thus $2\Re C$ decreases strictly as a function of $s$ on $[-2,2]$, while $2\Im C$ has opposite signs on the two open semicircles and nonzero derivative at the ends. This proves the smooth oval claim.
+
+Clearing denominators in $p$ gives a parametrization of degree at most four. For a generic real value of $2\Re C$ inside its range there is one $s$ in $(-2,2)$ and another between the poles. Each yields two distinct ordinates since $(2\Im C)^2=(4-s^2)\bigl(\sum B_j/(s-h_j)\bigr)^2$. The first pair is real, the other purely imaginary. A vertical line thus meets the complex closure in four distinct points, proving degree four.
+
+\head{The Brocard family}
+Every ordered triangle in positive cyclic order is the image of some equilateral $r_j^3=\mu$ under $a_j=(r_j+t)/(1+\cj t r_j)$, $|t|<1$. Indeed disk automorphisms act transitively on oriented boundary triples by the real projective line model, and rotation can be absorbed into the $r_j$. Write $\rho=|t|^2$, $D_0=1+\rho+\rho^2$, $d_j=|1+\cj t r_j|^2$.
+
+The opposite side squares are proportional to $d_j$ by subtraction. The two Brocard points have cyclic barycentric weights $d_jd_{j\pm1}$ by the standard side-square formula. Using $a_jd_j=r_j+2t+t^2/r_j$ and summing the cube roots gives $f+g=3t(1+\rho)/D_0$, $fg=3t^2/D_0$. Thus $t$ is fixed since $3\rho/D_0$ increases strictly and $f+g$ gives its direction. Every unit $\mu$ occurs as a vertex sweeps the circle.
+
+Write $p=(q+t)/(1+\cj t q)$. The normalized weights $d_j|a_j-p|^2/\sum_k d_k|a_k-p|^2$ reduce to $(2-r_j/q-q/r_j)/6$. Summing them against $a_j$ gives
+\[
+\Pi=t+\frac{(1-\rho)\bigl[(2\cj t^{\,2}+\cj t/q)\mu-q\bigr]}{2(1+\cj t^{\,3}\mu)},\qquad
+C=\frac{t(1+\rho)}{D_0}-\frac{q+\rho t^2/q}{2D_0}.
+\]
+Indeed the center of $(A+B\mu)/(1+D\mu)$ is $(A-B\cj D)/(1-|D|^2)$ by taking absolute values after inversion. Thus the centers trace an ellipse of semiaxes $(1\pm\rho^2)/(2D_0)$ centered at $(f+g)/3$. \hfill$\square$
+
+\begin{center}
+\includegraphics[width=\linewidth]{figures/fig2_perspector_centres.pdf}
+\end{center}
+\src{Gray curves are perspector loci for twelve tangents. Green points are their centers. Red traces the centers for all tangents, with $r=.55$ in the first two panels and $t=.45$ in the third.}
+
+\section{Challenges 1 and 2: homothetic ellipses}
+
+Let $A=\operatorname{diag}(a,b)$, $a\ge b>0$, map the unit circle onto the outer ellipse. The triangles are images of rotating equilaterals and the inner ellipse has half the scale. Fix the Brianchon point $Ap$, $|p|=1$. This means that each vertex joins its opposite contact point through $Ap$.
+
+\begin{thmbox}
+\lab{Theorem 6 (Challenges 1 and 2 of [1]).}Put $d_0=A^{-T}p$. Over the homothetic family, the directrices of the inparabolas with Brianchon point $Ap$ all pass through $Ap-(a^2+b^2)d_0/2$, and their foci lie on a circle centered at $Ap+(b^2-a^2)\cj{d_0}/4$. As $p$ varies, this center traces an ellipse with semiaxes $(3a^2+b^2)/(4a)$ and $(3b^2+a^2)/(4b)$. When $a=b$ the focus circle collapses to $Ap$.
+\end{thmbox}
+
+\head{A tangent formula}
+For a real diagonal matrix $K$, a point $B$, and $d\neq0$, consider lines
+\begin{equation}\label{eq:fam}
+m\cdot z=m\cdot B-\frac{m^TKm}{m\cdot d},\qquad m\cdot d\neq0 .
+\end{equation}
+Write $e=d/|d|$ and express $K$ in axes $e,ie$ as $(k_{ij})$. Taking $m=e+hie$ gives a quadratic in $h$ on the right. For $k_{22}\neq0$ the calculation for \eqref{eq:env} gives a parabola with vertex $B-(k_{11}e+2k_{12}ie)/|d|$ and signed focal length $k_{22}/|d|$. Consequently
+\begin{equation}\label{eq:FB}
+F=B+(K_{yy}-K_{xx})\cj d/|d|^2,\qquad d\cdot(z-B)=-\operatorname{tr}K\ \text{ on the directrix}.
+\end{equation}
+Here $K_{xx},K_{yy}$ are in the original axes. Indeed $(k_{22}-k_{11})e-2k_{12}ie=(K_{yy}-K_{xx})\cj e$.
+
+\head{Recovering the inparabola}
+Use unit vertices $r_j$ before applying $A$. In axes $p,ip$ they have coordinates $R_j=r_j/p$ with $R_j^3=\lambda$; here $\lambda=r_1r_2r_3/p^3$ is the local value. Let $n$ be a unit vector with $(n/p)^2=-\lambda$, and $X=p\cdot n$. Omit $\lambda=1$, so $X\neq0$. The barycentric coordinates of $p$ are $q_j=(1+2r_j\cdot p)/3$ and
+\[
+3q_j(r_j\cdot n)=X,
+\]
+since $(1+R_j+1/R_j)(R_j-R_j^2)=1-\lambda$. Consider the symmetric dual matrix
+\[
+Q=\begin{pmatrix} pn^T+np^T-XI & n\\ n^T & 0\end{pmatrix}.
+\]
+A line $\ell$ in homogeneous coordinates is tangent when $\ell^TQ\ell=0$, with contact $Q\ell$. The side vectors $\ell_j=(2r_j,1)$ satisfy this equation by the preceding identity. In fact $\sum_j\ell_j=(0,0,3)$, so $\sum_k\ell_j^TQ\ell_k=6r_j\cdot n=2X/q_j$. The total sum vanishes, hence for distinct indices $\ell_j^TQ\ell_k=-2X/q_i$. The resulting zero-diagonal matrix is nonsingular. The contact on side $i$ therefore has barycentric ratio $j:k=q_j:q_k$, proving the Brianchon condition.
+
+After applying $A$, pull a tangent $(m,-h)$ back to $(A^Tm,-h)$ and substitute in $Q$. This gives \eqref{eq:fam} with $B=Ap$, $d=An=w$, $K=XAA^T/2$. Since $X=w\cdot d_0$, \eqref{eq:FB} becomes
+\[
+w\cdot\Bigl(z-Ap+\tfrac12(a^2+b^2)d_0\Bigr)=0,\qquad F=Ap+\frac{b^2-a^2}{4}\Bigl(\cj{d_0}+d_0\frac{\cj w}{w}\Bigr).
+\]
+As $w$ covers all directions in closure, the directrices concur at $Ap-(a^2+b^2)d_0/2$. The foci trace a circle centered at $Ap+(b^2-a^2)\cj{d_0}/4$. Its center traces an ellipse of semiaxes $(3a^2+b^2)/(4a)$ and $(3b^2+a^2)/(4b)$. When $a=b$ the focus circle collapses to $Ap$. \hfill$\square$
+
+\head{A companion to Challenge 1: the vertex tangents}
+The preceding calculation also gives the envelope of the Simson lines, which are the vertex tangents of the inparabolas. Put $m=w/|w|=e^{i\theta}$ into \eqref{eq:fam} for each triangle and use $X=w\cdot d_0$. The tangent $m\cdot z=H(\theta)$ and its contact with the envelope are given by
+\[
+H(\theta)=m\cdot Ap-\tfrac12(m\cdot d_0)(m^TAA^Tm),\qquad z(\theta)=m\bigl(H(\theta)+iH'(\theta)\bigr).
+\]
+This follows by differentiating the line equation at fixed $z$. In particular when $A=aI$, the envelope is the point $ap/2$.
+
+\section{Challenge 7: the isotomic envelope}
+
+Keep the homothetic pair. Now $Ap$ is the contact of a fixed tangent to the outer ellipse. Its isotomic image with respect to each triangle is a circumparabola.
+
+\begin{thmbox}
+\lab{Theorem 7 (Challenge 7 of [1]).}Over the homothetic family, the directrices of the isotomic circumparabolas of the tangent at $Ap$ envelop a parabola whose directrix is parallel to that tangent and whose focus is
+\[
+F_*=\frac{a^2-b^2}{8}\Bigl(\frac{p_x}{a},\,-\frac{p_y}{b}\Bigr).
+\]
+As $p$ varies, $F_*$ traces a concentric ellipse with semiaxes $(a^2-b^2)/(8a)$ and $(a^2-b^2)/(8b)$, or a single point for a circle.
+\end{thmbox}
+
+\head{Transform the parabola before finding its directrix}
+Isotomic conjugation reciprocates barycentric coordinates, so it commutes with $A$ and coincides with isogonal conjugation on an equilateral triangle. We may thus use \eqref{eq:param} with $f=g=0$ before applying $A$.
+
+Write $n=Xp+Yip$ in the notation of Section~7, so $X^2+Y^2=1$. In the frame of $p$, $\omega=-in/p$, $T=X$, $U=3Y$. Rotating back and applying $A$ gives
+\[
+z(s)=A(p-2Xn)+A(4Yn-ip)s+2X(An)s^2 .
+\]
+For $z(s)=z_0+Ls+2Xws^2$ with $L$ transverse to $w$, the directrix is
+\[
+w\cdot z=w\cdot z_0-|L|^2/(8X).
+\]
+Indeed, in axes parallel and perpendicular to $w$, completing the square subtracts the squared parallel component of $L$ divided by $8X$ from $w\cdot z_0$. The signed focal distance accounts for the perpendicular component with the same divisor. Here $L$ is transverse since $X\neq0$.
+
+Substituting $w=An=XAp+YA(ip)$ and expanding the square gives
+\[
+w\cdot z=-\frac{|w|^2+|A(ip)|^2/8}{X}.
+\]
+As $|A^{-1}w|=1$ and $X=w\cdot d_0$, we obtain precisely the tangent family \eqref{eq:fam} with
+\[
+B=0,\qquad d=d_0=A^{-T}p,\qquad K=I+\tfrac18|A(ip)|^2A^{-T}A^{-1}.
+\]
+This positive definite $K$ gives a genuine parabola whose directrix is parallel to the original tangent. Using $|A(ip)|^2=a^2b^2|d_0|^2$ in \eqref{eq:FB} gives the envelope focus $F_*$ of Theorem~7. Thus the focus traces a concentric ellipse with semiaxes $(a^2-b^2)/(8a)$ and $(a^2-b^2)/(8b)$, or a single point for a circle. \hfill$\square$
+
+\head{Numerical checks}
+Every formula above, the degrees six and four, and the signs in the table were reproduced numerically and, for the degrees, by exact resultants. The scripts are in the repository accompanying this note.
+
+\section*{References}
+{\small\begin{enumerate}\setlength{\itemsep}{1pt}
+\item[{[1]}] D.~Reznik and R.~Garcia. Poncelet parabola pirouettes. \emph{International Journal of Geometry} 12(1), 93--116 (2023). arXiv:2110.06356. Numbering follows arXiv version~5, pp.~11--17.
+\item[{[2]}] R.~A.~Garcia and L.~G.~Gheorghe. Poncelet pairs via isogonal conjugacy. \emph{Aequationes Mathematicae} 100, 31 (2026). doi:10.1007/s00010-026-01274-w.
+\item[{[3]}] B.~Odehnal and D.~Reznik. Circumparabolas in Chapple's porism. In \emph{ICGG 2022, Proc. 20th Intl. Conf. Geometry and Graphics}, Springer, 47--58 (2022).
+\item[{[4]}] R.~A.~Garcia, M.~Helman and D.~Reznik. Harmonious loci of Poncelet triangles about the incircle and their degeneracies. arXiv:2409.19464 (2024--2025), Theorem~1.
+\item[{[5]}] U.~Daepp, P.~Gorkin and R.~Mortini. Ellipses and finite Blaschke products. \emph{Amer. Math. Monthly} 109, 785--794 (2002).
+\end{enumerate}\par}
+
+{\footnotesize\sffamily\textcolor{slate}{Prepared with AI assistance in the research, writing and code. Independent review is pending.}}
+
+\end{document}

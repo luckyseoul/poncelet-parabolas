@@ -1,0 +1,6 @@
+MacBeath r=11/20: implicit factors (degree, multiplicity) [(4, 1)]
+MacBeath r=3/10: implicit factors (degree, multiplicity) [(4, 1)]
+bicentric r=11/20: implicit factors (degree, multiplicity) [(4, 1)]
+bicentric r=3/10: implicit factors (degree, multiplicity) [(4, 1)]
+grid r in (0,1): poles distinct and >2, residues positive except at: []
+r=0: max |Pi + p/2| = 7.25e-13

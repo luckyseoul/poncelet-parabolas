@@ -1,0 +1,12 @@
+MacBeath r=0.3: det/predicted over 5 tangents = [1.+0.j 1.-0.j 1.+0.j 1.-0.j 1.-0.j]; poles h=[ 9.7 10.1], A>0:True, B>0:True
+MacBeath r=0.55: det/predicted over 5 tangents = [1.+0.j 1.-0.j 1.+0.j 1.+0.j 1.+0.j]; poles h=[4.9045 5.6379], A>0:True, B>0:True
+MacBeath r=0.8: det/predicted over 5 tangents = [1.+0.j 1.+0.j 1.+0.j 1.+0.j 1.-0.j]; poles h=[2.95   4.0167], A>0:True, B>0:True
+bicentric r=0.3: det/predicted over 5 tangents = [1.-0.j 1.-0.j 1.+0.j 1.-0.j 1.-0.j]; poles h=[5.15   5.0562], A>0:True, B>0:True
+bicentric r=0.55: det/predicted over 5 tangents = [1.-0.j 1.-0.j 1.+0.j 1.+0.j 1.-0.j]; poles h=[3.0023 2.8601], A>0:True, B>0:True
+bicentric r=0.8: det/predicted over 5 tangents = [1.+0.j 1.-0.j 1.+0.j 1.+0.j 1.-0.j]; poles h=[2.275 2.153], A>0:True, B>0:True
+max error persp_formula: 2.59e-12
+max error center6: 4.18e-11
+max error table7: 5.54e-15
+max error cubic: 7.94e-15
+max error conj: 1.48e-14
+max error det: 0.00e+00

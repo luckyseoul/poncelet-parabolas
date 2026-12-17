@@ -1,0 +1,12 @@
+max error parab: 1.13e-15
+max error isodual: 2.51e-09
+max error focus: 2.66e-09
+max error axisA: 5.26e-10
+max error explicit: 5.25e-08
+max error prop: 1.06e-15
+f=(0.62+0.16j), g=(0.21+0.25j): F*(p) locus minimal implicit degree 4 (kernel dim 1)
+f=(0.3-0.2j), g=(-0.1+0.4j): F*(p) locus minimal implicit degree 4 (kernel dim 1)
+f=0.4, g=0: F*(p) locus minimal implicit degree 2 (kernel dim 1)
+f=0.5, g=0.5: F* is the single point 0.500000+0.000000j
+f=0.6, g=-0.3: F*(p) locus minimal implicit degree 4 (kernel dim 1)
+f=(0.2+0.3j), g=(0.2+0.3j): F* is the single point 0.200000+0.300000j

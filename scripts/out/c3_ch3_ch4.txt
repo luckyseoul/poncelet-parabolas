@@ -1,0 +1,5 @@
+c=0: K=0.125, H=-7/8 constant -> envelope circle radius 0.875
+max error line: 5.33e-14
+max error Hform: 2.22e-16
+max error env: 6.18e-10
+max error Bform: 1.52e-11

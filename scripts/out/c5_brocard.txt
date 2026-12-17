@@ -1,0 +1,5 @@
+max error brocard: 1.46e-15
+max error persp: 2.55e-13
+max error center: 7.76e-10
+max error ellipse: 3.41e-08
+max error normw: 3.33e-16

@@ -1,0 +1,21 @@
+max error (d) u+iv: 8.88e-16
+max error (b) id1: 1.32e-15
+max error (b) id1b: 4.44e-16
+max error (b) id2: 9.16e-16
+max error isogonal z formula: 1.46e-14
+max error (2) parametrisation: 1.11e-14
+max error (3) directrix: 8.55e-11
+max error vertex/focal length: 1.96e-13
+max error (e) U/T = uh - v: 3.13e-13
+max error (f) contact on directrix: 4.74e-08
+max error (g) focus identity: 1.11e-16
+max error (h) bicentric C: 7.17e-15
+max error (h) C/e: 4.97e-16
+max error (h) u+1+iv: 0.00e+00
+max error (h) k(1+u-iv)^2=2e: 0.00e+00
+max error (h) Re e: 0.00e+00
+max error Ch1 identity with (n/p)^2=-lam: 1.96e+00
+max error Ch1 identity with (n/p)^2=-lam/p^3: 2.00e-15
+max error Ch1 bary q_j of p: 1.51e-15
+max error Ch7 z(s) on conic: 3.55e-14
+max error Ch7 directrix: 4.73e-13

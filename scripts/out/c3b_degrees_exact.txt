@@ -1,0 +1,5 @@
+c=1/5: Z factors (degree, mult) [(6, 1)]; B factors [(6, 1)]
+c=9/20: Z factors (degree, mult) [(6, 1)]; B factors [(6, 1)]
+c=7/10: Z factors (degree, mult) [(6, 1)]; B factors [(6, 1)]
+f=3/5, g=-3/10: F* factors [(4, 1)]
+f=3/10 - I/5, g=-1/10 + 2*I/5: F* factors [(4, 1)]
