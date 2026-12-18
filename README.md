@@ -76,4 +76,4 @@ for f in c1_setup_conj1 c2_conj2_ch5 c3_ch3_ch4 c3b_degrees_exact c4_ch6 c4b_ch6
 
 ## Cite
 
-Nicholas Perry, *Two conjectures and seven challenges on Poncelet parabolas*, research note, 2026. See `CITATION.cff`.
+Nicholas Perry, *Two conjectures and seven challenges on Poncelet parabolas*, research note, 2026. DOI: [10.5281/zenodo.25391704](https://doi.org/10.5281/zenodo.25391704). See `CITATION.cff`.
