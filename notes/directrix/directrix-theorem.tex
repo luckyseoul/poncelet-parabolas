@@ -18,23 +18,26 @@
 \definecolor{ring}{HTML}{708699}
 \newcommand{\src}[2]{\href{https://sodwana.uni-ak.ac.at/geom/mitarbeiter/odehnal/publ/cpcp.pdf\#page=#1}{#2}}
 \newcommand{\barline}{\par\vspace{3pt}{\color{ink}\hrule height 0.65pt}\smallskip}
-\newcommand{\start}[2]{\clearpage
-{\small\sffamily\bfseries\color{teal}NICHOLAS PERRY\hfill #1\quad / \quad 04}\par
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\unit}{\mathbb T}
+\newcommand{\start}[2]{\clearpage\pdfbookmark[0]{#2}{note#1}%
+{\small\sffamily\bfseries\color{teal}NICHOLAS PERRY\hfill #1\quad / \quad 07}\par
 {\sffamily\bfseries\LARGE\color{ink}#2}\barline}
 \newcommand{\footline}[1]{\par\vfill{\color{ink}\hrule}\smallskip{\footnotesize #1\par}}
 \begin{document}
+\pdfbookmark[0]{The fixed-pivot directrices}{note01}
 \setlength{\abovedisplayskip}{5pt}
 \setlength{\belowdisplayskip}{5pt}
 \setlength{\abovedisplayshortskip}{3pt}
 \setlength{\belowdisplayshortskip}{4pt}
-{\sffamily\bfseries\color{accent}\small CORRECTION NOTE\hfill 01\quad / \quad 04}\par
+{\sffamily\bfseries\color{accent}\small CORRECTION NOTE\hfill 01\quad / \quad 07}\par
 {\sffamily\bfseries\color{ink}\LARGE Directrices and cusp loci in Chapple's porism}\par
 {\sffamily Nicholas Perry\quad\textcolor{ink}{\small Independent researcher, Council Bluffs, Iowa}\hfill\small 25 December 2026}\barline
-After Theorem~7, Odehnal and Reznik [1] describe the directrix envelopes as cubics.
-We prove they are parabolas. We also correct the cusp locus in Theorem~6 and disprove
-the proposed porism on p.~9. Theorem~7 itself concerns vertices and is unaffected.
+We correct the remark after Theorem~7 and the cusp locus in Theorem~6 of
+Odehnal and Reznik [1]. Their proposed porism fails for ellipses. On the cusp oval,
+one enclosing deltoid tangent three times gives a unique placement from every point.
 
-\head{1. The fixed-pivot directrices [1, \src{11}{p.~11}].} Let the circumcircle \((O,R)\) and incircle \((I,r)\) satisfy
+\head{1. Fixed-pivot directrices [1, \src{11}{p.~11}].} Let the circumcircle \((O,R)\) and incircle \((I,r)\) satisfy
 \(d^2=R^2-2Rr\), where \(d=OI<R\). Fix any \(Q\) on the circumcircle. For each inscribed
 triangle with this incircle, except the one with vertex \(Q\), take the isogonal image of the
 tangent at \(Q\). The directrices of these circumparabolas are exactly the tangents to
@@ -94,8 +97,8 @@ Page and equation references to [1] follow the \src{1}{author-hosted PDF}.\par
 [2]\enspace N.~Perry, \emph{Two conjectures and seven challenges on Poncelet parabolas},
 \href{https://github.com/luckyseoul/poncelet-parabolas/blob/195e06fb99cb3d26581afd9735a7593004e61995/poncelet-parabolas.tex\#L91-L146}{\S\S3--4, Theorems~2--3}
 and \href{https://github.com/luckyseoul/poncelet-parabolas/blob/195e06fb99cb3d26581afd9735a7593004e61995/CHANGES.md\#L64-L71}{\texttt{CHANGES.md}, lines 64--71}, commit \texttt{195e06f}.\par
-\textbf{AI assistance.} OpenAI ChatGPT assisted with the derivations, symbolic and numerical checks,
-figures, and writing. Independent peer review is pending.}
+\textbf{AI assistance.} OpenAI ChatGPT assisted with the proofs, counterexamples, verification scripts,
+figures and writing. Independent peer review is pending.}
 \setlength{\parskip}{5pt}
 \start{02}{A cusp outside the proposed ellipse}
 \head{2. Correction to Theorem~6 [1, \src{8}{pp.~8--9}].}
@@ -214,11 +217,10 @@ The first factor gives the cusps. The remaining factor gives
  \lambda=q\frac{q^2-\rho}{1-\rho q^2},\qquad Z=E(q)=q+\rho/q .
 \]
 The factors cannot vanish together since this would require \(\rho\cos(2t)=1\).
-The map to \(\lambda\) is a product of three disk automorphisms with zeros
-\(0,\pm\sqrt\rho\). Their boundary arguments increase strictly, giving exactly three
-contacts on each complete deltoid. For fixed \(q\), the circle
-\(|Z-2q|=|q-\rho/q|\) lies on the exterior side of the supporting line at \(E(q)\)
-because \(q-\rho/q\) is an outward normal. This proves the inner tangencies. \hfill\(\square\)
+The map to \(\lambda\) is a product of three disk automorphisms, with zeros
+\(0,\pm\sqrt\rho\). Each factor winds once with increasing argument, so every
+\(\lambda\) gives three distinct regular points on the ellipse. Section~4 shows that
+these are internal tangencies and proves outer containment. \hfill\(\square\)
 \footline{These are the critical values of the two-parameter family, including the singular points on each deltoid as in [1, \src{9}{p.~9}]. The regular contacts give the ellipse in (13), with normalized semiaxes \(1+\rho\) and \(1-\rho\).}
 \start{04}{One starting cusp works, another cannot}
 \setlength{\parskip}{3.5pt}
@@ -285,5 +287,219 @@ Thus \(z=i[234+104(2q+q^{-2})]/7\), whose height satisfies
  \ \ge\ \frac{78}{7}\ >\ 7=\max_{E_i} y .\qquad}
 \]
 The vertical gap is at least \(29/7\), so the only possible deltoid misses \(E_i\). \hfill\(\square\)
-\footline{The drawings use the same scale. The green ellipse is \(E_i\) and the gray ellipse is \(E_c\). The proposed porism concerns arbitrary nested pairs of this type. Here the outer vertical semiaxis is \(78\), while the example of (17) on p.~3 has \(57\).}
+\footline{The drawings use the same scale. The green ellipse is \(E_i\) and the gray ellipse is \(E_c\). Here \(E_c\) has vertical semiaxis \(78\). On p.~5 we keep \(E_i\) and replace \(E_c\) by the cusp oval derived on pp.~2--3.}
+
+\start{05}{A Steiner deltoid porism on the cusp oval}
+\head{4. Corrected porism.} Keep the inner ellipse from p.~3 and take the traced
+cusp oval as the outer curve. In the normalized coordinates of p.~2, write
+\(0\le\rho<1\) and \(\unit=\{q\in\mathbb C:|q|=1\}\). The two parametrizations are
+\[
+ E_\rho(q)=q+\rho/q,\qquad S_\rho(q)=3q-\rho q^3,\qquad q\in\unit .
+\]
+For any horizontal and vertical semiaxes \(a\ge b>0\) of the inner ellipse, take
+\(\rho=(a-b)/(a+b)\) and multiply both curves by \((a+b)/2\).
+
+\textbf{Every point of \(S_\rho(\unit)\) starts a Steiner deltoid} with all three cusps on
+this oval and exactly three smooth tangencies to \(E_\rho\). The deltoid encloses the
+ellipse and stays strictly inside the oval except at its cusps.
+
+\head{Construction.} For a starting cusp \(S_\rho(s)\) put \(\lambda=-s^3\) and draw
+\[
+ \boxed{\quad D_\lambda(q)=2q+\lambda(\rho-q^{-2}),\qquad q\in\unit .\quad}
+\]
+Indeed \(D_\lambda(sv)=-\rho s^3+s(2v+v^{-2})\) is a translated and rotated standard
+deltoid. With \(q=e^{it}\) its derivative \(2i(q+\lambda/q^2)\) vanishes just at \(q^3=s^3\).
+Writing \(\omega=e^{2\pi i/3}\), the cusps in order are
+\(S_\rho(s), S_\rho(\omega s), S_\rho(\omega^2s)\).
+By injectivity on p.~2, the starting point determines \(s\) uniquely.
+The step \(s\mapsto\omega s\) returns to the start after exactly three steps.
+
+\head{Three contacts.} The point \(D_\lambda(q)\) lies on the circle with center \(2q\)
+and radius \(|q-\rho/q|\). Its closed disk meets the filled ellipse only at \(E_\rho(q)\),
+since \(2q-E_\rho(q)=q-\rho/q\) is an outward normal. Hence the contact condition is
+\[
+ D_\lambda(q)=E_\rho(q)
+ \quad\Longleftrightarrow\quad B(q):=q\,\frac{q^2-\rho}{1-\rho q^2}=\lambda .
+\]
+As \(t\) runs from \(0\) to \(2\pi\), the numerator of the fraction winds twice about zero
+and the denominator has winding number zero. Hence
+\[
+ \Delta\arg B=6\pi,\qquad \frac{d}{dt}\arg B(e^{it})=1+\frac{2(1-\rho^2)}{|q^2-\rho|^2}>0 .
+\]
+There are exactly three distinct solutions on \(\unit\).
+None is a cusp, by p.~3. As the curve stays outside the open ellipse, each contact
+is a smooth tangency. The simple deltoid winds once about zero because
+\(|\lambda(\rho-q^{-2})|<2\), so the entire open ellipse lies inside it.
+
+\head{Outer containment.} For \(v,q\in\unit\), expansion gives
+\[
+ |S_\rho(v)-2q|^2-|q-\rho/q|^2
+ =2|v-q|^2\bigl[3-\rho\re(2v^2+vq)\bigr]\ge 6(1-\rho)|v-q|^2 .
+\]
+The oval winds once about zero and \(|S_\rho(v)|\ge 3-\rho>2\). Hence \(2q\) is inside,
+and the disk above touches the oval only at \(S_\rho(q)\). Equality
+\(D_\lambda(q)=S_\rho(q)\) requires \(\lambda=-q^3\), precisely the cusp condition. \hfill\(\square\)
+\begin{center}
+\begin{tikzpicture}[x=.034cm,y=.034cm,line join=round]
+\foreach \dx in {0,146}{
+\begin{scope}[shift={(\dx,0)}]
+\draw[ring,line width=1pt] plot[domain=0:360,samples=181,variable=\t] ({48*cos(\t)-9*cos(3*\t)},{48*sin(\t)-9*sin(3*\t)});
+\filldraw[fill=teal!9,draw=teal,line width=.9pt] (0,0) ellipse[x radius=25,y radius=7];
+\end{scope}}
+\draw[ink,line width=1pt] plot[domain=0:360,samples=181,variable=\t] ({9+32*cos(\t)-16*cos(2*\t)},{32*sin(\t)+16*sin(2*\t)});
+\draw[ink,line width=1pt] plot[domain=0:360,samples=181,variable=\t] ({146-32*sin(\t)+16*sin(2*\t)},{9+32*cos(\t)+16*cos(2*\t)});
+\foreach \x/\y in {-39/0,33/41.56922,33/-41.56922,146/57,104.43078/-15,187.56922/-15}
+ \fill[ink] (\x,\y) circle[radius=1.7pt];
+\foreach \sign in {-1,1}{
+ \fill[teal] ({-625/32},{\sign*7*sqrt(399)/32}) circle[radius=1.5pt];
+ \fill[teal] ({146+\sign*25*sqrt(975)/32},{49/32}) circle[radius=1.5pt];}
+\fill[teal] (25,0) circle[radius=1.5pt];
+\fill[teal] (146,7) circle[radius=1.5pt];
+\draw[rust,line width=.9pt] (-39,0) circle[radius=3.7pt];
+\draw[rust,line width=.9pt] (146,57) circle[radius=3.7pt];
+\node[anchor=west,text width=6.4cm,font=\small,text=ink] at (202,0)
+{For inner semiaxes \(25,7\), the outer oval is \(48q-9q^3\). The circled starting cusps \(-39\) and \(57i\) both work. Each deltoid has three contacts \textcolor{teal}{marked in green}.};
+\end{tikzpicture}
+\end{center}
+\footline{For \(\rho=0\) the outer curve is a circle. For \(0<\rho<1\) the two isolated real points of the
+algebraic sextic lie inside the ellipse (p.~7) and are excluded from the oval. As on p.~2, we use
+complete deltoids, including limits at vertex pivots.}
+
+\start{06}{When one starting cusp forces every other}
+\head{5. Converse and uniqueness.} Fix \(L S_\rho(\unit)\), \(L>0\), and any ellipse
+strictly inside it, centered at zero with horizontal and vertical semiaxes
+\(A+B,A-B\), \(A>B\ge0\). If one Steiner deltoid has all its cusps on the oval and
+encloses the ellipse with three distinct tangencies, then
+\[
+ \boxed{\qquad A=L,\qquad B=L\rho .\qquad}
+\]
+Consequently every point of the oval starts exactly one such deltoid.
+
+\head{Classifying the tangencies.} Every Steiner deltoid has the form
+\(D(q)=c+r(2q-\lambda/q^2)\), with \(r>0\), \(q,\lambda\in\unit\).
+Indeed a rotation by \(\alpha\in\unit\) sends \(2v+v^{-2}\) to \(2q+\alpha^3/q^2\) with \(q=\alpha v\),
+and conjugation preserves the curve.
+At a regular point a unit normal \(n\) satisfies \(x=n^2=\lambda/q\), by differentiation.
+Its tangent has signed offset \(h=\re(D(q)/n)=\re(c/n+r\lambda/n^3)\).
+The ellipse offsets are \(\pm|An+B/n|\). Define
+\[
+ P(x)=2n^3h=r\lambda+cx+\bar c x^2+r\bar\lambda x^3,\qquad
+ F(x)=P(x)^2-4x^2(Ax+B)(A+Bx).
+\]
+On \(\unit\) we have \(F=4x^3(h^2-|An+B/n|^2)\). At a contact the two offsets agree to
+first order in the normal angle \(\psi\). Their derivatives both equal the scalar product
+of the contact point with \(dn/d\psi\), since each point velocity is tangent. All contacts
+are regular because the cusps lie on the outer oval.
+Distinct contacts give distinct \(x=\lambda/q\). Therefore \(F\), of degree six,
+has three double roots and equals a polynomial square \(H^2\).
+
+Choose \(H(0)=P(0)\). In
+\[
+ (P-H)(P+H)=4x^2(Ax+B)(A+Bx)
+\]
+the first factor is divisible by \(x^2\) and the second has nonzero constant term.
+One factor must have degree three since their sum is \(2P\), and the product has
+degree at most four. Thus the first is cubic and \(P+H=2(r\lambda+cx)\).
+Comparing coefficients gives \(r\lambda\bar c=AB\) and \(r^2+|c|^2=A^2+B^2\).
+Hence \(c=b\lambda\) and \(\{r,b\}=\{A,B\}\).
+
+\head{Enclosure selects the scale.} Put \(k=b/r\) and \(D=X+iY\). Direct expansion gives
+\[
+ \frac{X^2}{(A+B)^2}+\frac{Y^2}{(A-B)^2}-1
+ =\frac{2(1+k\re(\lambda/q))}{(1-k^2)^2}
+ \left|q^3-kq-\lambda(1-kq^2)\right|^2 .
+\]
+If \(k>1\) this is negative on an arc near \(q=-\lambda\) away from the finitely many
+zeros. Moreover the two sign changes occur away from the three contacts.
+Indeed if \(q^3-kq=\lambda(1-kq^2)\), substitution gives
+\[
+ 1+k\re(\lambda/q)=\frac{(1-k^2)(1-k\re(q^2))}{|1-kq^2|^2}.
+\]
+Vanishing would force \(k\re(q^2)=1\) and hence \(\lambda=-q^3\), a cusp on the ellipse.
+Thus enclosure, or just the absence of additional intersections, forces \(r=A,\ b=B\).
+At a cusp \(q^3=-\lambda\), so \(D(q)=3rq-bq^3\). Thus all three cusps lie on
+\(A S_\kappa(\unit)\), where \(\kappa=B/A\).
+
+\head{Two distinct ovals cannot share an equilateral triple.}
+Write \(S_\rho(e^{it})=R_\rho(\theta)e^{i\theta}\). With \(w=\cos 2t\), differentiation gives
+\[
+ \frac{d\theta}{dt}=\frac{3(3+\rho^2-4\rho w)}{9+\rho^2-6\rho w}>0,\qquad
+ \left.\partial_\rho\log R_\rho\right|_\theta=\frac{\rho-w}{3+\rho^2-4\rho w}.
+\]
+For the second identity take the scalar product of the fixed-angle variation with
+the normal \(e^{it}(1-\rho e^{2it})\) to remove the term in \(dt\).
+This logarithmic derivative increases strictly with \(\theta\) in the first quadrant, since its derivative in
+\(w\) is \(-3(1-\rho^2)/(3+\rho^2-4\rho w)^2\). Integrating in the shape parameter shows
+\(R_\rho/R_\kappa\) is strictly monotone there if \(\rho\ne\kappa\). Thus intersections lie
+in a single orbit under axis reflections, at most the corners of a rectangle.
+No three form an equilateral triangle. Hence \(\rho=\kappa\), and intersection then
+forces \(L=A\). The start fixes \(s\), hence \(\lambda=-s^3\).
+Section~4 supplies the deltoid for every \(s\). \hfill\(\square\)
+\footline{This converse uses centered, aligned curves and the internal tangencies of [1, \src{8}{Theorem~6}].
+For the original normalization it fixes the horizontal and vertical semiaxes at \(1+\rho\) and \(1-\rho\), respectively.}
+
+\setlength{\parskip}{5pt}
+\start{07}{What changes if crossings are allowed?}
+\head{6. Counterexample with additional crossings.}
+Consider the sextic version of [1, \src{9}{p.~9}] with the two curves chosen independently.
+If three tangencies suffice even when the deltoid crosses the ellipse elsewhere, one
+starting cusp can work while another fails. Take
+\[
+ C(q)=555q-147q^3,\qquad
+ E:\quad\frac{X^2}{382^2}+\frac{Y^2}{62^2}=1.
+\]
+Here \(L=185,\ \rho=147/185,\ A=222,\ B=160\). The curves are strictly nested because
+\(|C(q)|\ge408>382\), and \(C\) winds once around zero.
+
+\head{A placement at \(702i\).} For \(v=e^{it}\) take \(D=i[222+160(2v+v^{-2})]\).
+Its cusps \(702i,\ \pm240\sqrt3-18i\) equal \(C(i),\ C((\pm4\sqrt3-i)/7)\).
+With \(u=\cos t\) the coordinates are \(X=-320(1-u)\sin t,\ Y=62+320u+320u^2\).
+They give
+\[
+ \frac{X^2}{382^2}+\frac{Y^2}{62^2}-1
+ =\frac{320(u+1)(111u+80)(160u+31)^2}{35058241}.
+\]
+There are three smooth tangencies, at \(u=-1\) and the two parameters with
+\(u=-31/160\). Each zero is double in \(t\), and none is a cusp (\(u=1,-1/2\)).
+There are also two transverse crossings at \(u=-80/111\).
+
+\head{No placement at \(408\).} The classification on p.~6 before imposing enclosure
+forces every cusp to have the form \(3rq-bq^3\) with \((r,b)=(222,160)\) or \((160,222)\).
+For \(q=e^{it}\) its imaginary part is \(\sin t\,[3(r-b)+4b\sin^2t]\).
+When \(\sin t=0\) the absolute real coordinate is \(506\) or \(258\).
+Otherwise a real cusp requires \(b>r\) and
+\(X^2=4b^2\cos^2t=b(b+3r)=155844\ne408^2\).
+Thus \(408\) is impossible as a starting cusp. \hfill\(\square\)
+
+\head{The oval and the other real points.}
+For \(L>0,\ 0<\rho<1\), put \(W=X^2+Y^2\). An implicit equation for \(L S_\rho\) is
+\[
+ G(X,Y)=\big[W-L^2(3-\rho)^2\big]\big[W-L^2\rho(3+\rho)\big]^2
+             -108 L^4\rho Y^2=0 .
+\]
+Indeed \(W/L^2=(3-\rho)^2+12\rho\sin^2 t\) and
+\(Y/L=\sin t\,(3-3\rho+4\rho\sin^2 t)\).
+Conversely, when \(W\ge L^2(3-\rho)^2\), set
+\(h=(W/L^2-(3-\rho)^2)/(12\rho)\). Then \(G=0\) gives
+\(Y^2/L^2=h(3-3\rho+4\rho h)^2\) and \(X^2/L^2=(1-h)(3-\rho+4\rho h)^2\).
+Thus \(0\le h\le1\), and both coordinate signs are realized on the oval.
+For smaller \(W\) only \(X=\pm L\sqrt{\rho(3+\rho)},\ Y=0\) are possible.
+These isolated points lie inside the matched ellipse since \((1+\rho)^2-\rho(3+\rho)=1-\rho>0\).
+
+\head{The example stays inside its outer oval.}
+Substituting the coordinates of \(D\) into \(G\) gives
+\[
+ G(X,Y)=512000(u-1)(2u+1)^2P(u),\qquad \deg P=6 .
+\]
+For an exact positivity check, expand the eight polynomials
+\[
+ (4+4t)^6P\left(\frac{j+(j+1)t}{4+4t}\right),\qquad j=-4,\ldots,3 .
+\]
+The smallest of their 56 coefficients is \(193794459648\).
+For \(0\le t<\infty\) these substitutions cover the eight successive quarter intervals
+up to endpoints, where positivity follows from the leading coefficients.
+Thus \(G<0\) off the cusps, whereas \(G>0\) throughout the unbounded exterior by continuity.
+\footline{The counterexample concerns only the weaker tangency condition. For the enclosing
+deltoids of pp.~5--6, the three smooth contacts are the only intersections with the ellipse.
+The companion script \texttt{check\_sextic\_porism.py} verifies the identities and the positivity check.}
 \end{document}

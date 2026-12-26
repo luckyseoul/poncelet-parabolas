@@ -51,6 +51,40 @@ PASS  apex chord strictly decreases with height
 PASS  equilateral constraint forces the other two cusps to height 78/7
 PASS  forced deltoid has the required cusp triangle
 PASS  strict separation from the inner ellipse by at least 29/7
+=== check_sextic_porism.py ===
+PASS  ordinary cusp velocity factor
+PASS  cusp locus
+PASS  common disk
+PASS  outer disk bound identity
+PASS  inner contact factor
+PASS  contact cannot be a cusp
+PASS  contact angular derivative
+PASS  tangent normal
+PASS  signed offset polynomial
+PASS  ellipse offset
+PASS  coefficient comparison
+PASS  two possible scales
+PASS  enclosure selects scale
+PASS  extra crossings cannot coincide with tangencies
+PASS  polar angle derivative
+PASS  radial derivative at fixed angle
+PASS  strict monotonicity
+PASS  oval radial coordinate
+PASS  implicit sextic
+PASS  isolated points inside ellipse
+PASS  strict nesting
+PASS  top cusp
+PASS  unit parameter -1
+PASS  side cusp -1
+PASS  unit parameter 1
+PASS  side cusp 1
+PASS  three tangencies and two crossings
+PASS  regularity away from cusps
+PASS  contact and crossing parameters
+PASS  off-axis parameter gives a real cusp
+PASS  408 is impossible
+PASS  exact outer factorization
+PASS  all 56 coefficients positive
 === check_numeric.py ===
 Seed 9070 | 500 draws | 495 checked | 5 skipped
 Maximum relative discrepancy 1.270095e-13 (threshold 1e-07)

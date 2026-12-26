@@ -4,9 +4,11 @@ Research note, 17 December 2026 · [PDF](poncelet-parabolas.pdf) · [LaTeX sourc
 
 **Draft. The proofs have not been peer reviewed.**
 
-**Standalone correction, 25 December 2026** · [Four-page PDF](notes/directrix/directrix-theorem.pdf) · [LaTeX and verification scripts](notes/directrix/)
+**Standalone correction, 25 December 2026** · [Seven-page PDF](notes/directrix/directrix-theorem.pdf) · [LaTeX and verification scripts](notes/directrix/)
 
-The note proves that the directrices envelop a parabola focused at the incenter. It also gives a counterexample to the outer ellipse in Odehnal and Reznik’s Theorem 6, proves that the cusp locus has degree six for nonconcentric circles, and disproves the proposed starting-cusp porism on page 9. The deposited manuscript is unchanged.
+The correction proves that the directrices envelop a parabola focused at the incenter. For nonconcentric circles the cusps trace a sextic. An exact counterexample disproves the proposed two-ellipse porism on page 9 of Odehnal and Reznik.
+
+**Corrected porism.** Replace the outer ellipse with the traced cusp oval. For a centered, aligned inner ellipse, one enclosing Steiner deltoid with three tangencies forces a unique placement from every starting cusp. Pages 5–7 give the construction, uniqueness proof and a counterexample if two additional crossings are allowed. The [verification script](notes/directrix/check_sextic_porism.py) checks the algebra. The deposited manuscript is unchanged.
 
 ## Credit
 
