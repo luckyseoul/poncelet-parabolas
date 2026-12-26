@@ -1,3 +1,4 @@
+=== check_exact.py ===
 PASS  Q projection
 PASS  radial projection
 PASS  line through P and Q
@@ -10,5 +11,46 @@ PASS  resultant
 PASS  physical scale
 PASS  concentric
 PASS  nonconcentric example
+=== check_sextic.py ===
+PASS  specialization of (12)
+PASS  complex axis agrees with (12)
+PASS  triple root at the stated cusp
+PASS  axis and derivative determine one point
+PASS  ellipse (17) test = 1 + 900/20449
+PASS  reflected axis direction
+PASS  normalized concurrence point
+PASS  axis through concurrence point
+PASS  axis at its envelope
+PASS  axis derivative at fixed triangle
+PASS  full angular determinant factorization
+PASS  regular branch lies on unit circle
+PASS  regular contact on inner ellipse
+PASS  separation of contact and cusp parameters
+PASS  cusp condition
+PASS  cusp second derivative
+PASS  cusp third derivative
+PASS  cusp locus
+PASS  concentric limit
+PASS  product of complex coordinates
+PASS  rational inverse recovers q
+PASS  inverse denominator at q=1
+PASS  generic line pullback
+PASS  implicit sextic by resultant
+PASS  implicit sextic on cusp parametrization
+PASS  ellipse (17) gap positive off the axes for 0 < rho < 1
+=== check_porism.py ===
+PASS  three cusp parameters at cos(t) = -1, 1/2
+PASS  all cusps on the outer ellipse and all arcs inside
+PASS  left starting cusp
+PASS  distance from the deltoid center is at least 16 > 9
+PASS  inner ellipse enclosed with exactly three contact parameters
+PASS  regular double contact at cos(t) = 1
+PASS  regular double contact at cos(t) = -25/32
+PASS  distinct upper and lower contacts
+PASS  apex chord strictly decreases with height
+PASS  equilateral constraint forces the other two cusps to height 78/7
+PASS  forced deltoid has the required cusp triangle
+PASS  strict separation from the inner ellipse by at least 29/7
+=== check_numeric.py ===
 Seed 9070 | 500 draws | 495 checked | 5 skipped
 Maximum relative discrepancy 1.270095e-13 (threshold 1e-07)

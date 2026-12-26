@@ -4,9 +4,9 @@ Research note, 17 December 2026 · [PDF](poncelet-parabolas.pdf) · [LaTeX sourc
 
 **Draft. The proofs have not been peer reviewed.**
 
-**Standalone correction, 25 December 2026** · [One-page PDF](notes/directrix/directrix-theorem.pdf) · [LaTeX and verification scripts](notes/directrix/)
+**Standalone correction, 25 December 2026** · [Four-page PDF](notes/directrix/directrix-theorem.pdf) · [LaTeX and verification scripts](notes/directrix/)
 
-For every admissible circle pair and fixed pivot, the directrices envelop a parabola focused at the incenter. This corrects the remark following Theorem 7 in Odehnal and Reznik. Their theorem about the vertex locus is unaffected.
+The note proves that the directrices envelop a parabola focused at the incenter. It also gives a counterexample to the outer ellipse in Odehnal and Reznik’s Theorem 6, proves that the cusp locus has degree six for nonconcentric circles, and disproves the proposed starting-cusp porism on page 9. The deposited manuscript is unchanged.
 
 ## Credit
 
