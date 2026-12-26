@@ -1,0 +1,96 @@
+% Self-contained source. Compile with pdfLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,margin=0.82in,top=0.66in,bottom=0.65in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\definecolor{ink}{HTML}{153956}
+\definecolor{accent}{HTML}{006862}
+\usepackage[colorlinks,urlcolor=accent,pdftitle={The directrix envelope in Chapple's porism},
+ pdfauthor={Nicholas Perry}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+\newcommand{\head}[1]{\textcolor{ink}{\sffamily\bfseries #1}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dist}{\operatorname{dist}}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+{\sffamily\bfseries\color{accent}\small CORRECTION NOTE\hfill 25 DECEMBER 2026}\par
+{\sffamily\bfseries\color{ink}\LARGE The directrix envelope in Chapple's porism}\par
+{\sffamily Nicholas Perry\quad\textcolor{ink}{\small Independent researcher, Council Bluffs, Iowa}}\par\vspace{4pt}
+{\color{ink}\hrule height 0.7pt}
+\smallskip
+The remark after Theorem~7 in [1, p.~11] calls the directrix envelopes rational cubics.
+We correct this for the same fixed pivot and varying triangle. The vertex theorem is unaffected.
+
+\head{Theorem.} Let the circumcircle \((O,R)\) and incircle \((I,r)\) satisfy
+\(d^2=R^2-2Rr\), where \(d=OI<R\). Fix any \(Q\) on the circumcircle. For each inscribed
+triangle with this incircle, except the one with vertex \(Q\), take the isogonal image of the
+tangent at \(Q\). The directrices of these circumparabolas are exactly the tangents to
+\textbf{one parabola with focus \(I\)}. Take \(I\) as origin and the positive \(x\)-direction \(e\)
+to be the reflection of the outward radial direction \(\overrightarrow{OQ}\) across \(IQ\). Then
+\[
+ \boxed{\quad y^2=4k(x+k),\qquad a=\frac{IQ^2}{4R},\qquad
+ k=\frac{(a+r)^2}{2a}>0.\quad}
+\]
+
+\head{Proof.} Each circumcircle point \(P\) determines one triangle [1, (4)--(5)]. Draw the two tangents
+from \(P\) to the incircle and take their second intersections with the circumcircle. Let \(u\)
+be the unit interior bisector at \(P\) and \(\gamma\) the half-angle. Both \(I\) and the triangle's
+incenter equal \(P+tu\) for a positive root of Euler's equation \(|P+tu-O|^2=R^2-2Rt\sin\gamma\).
+The root is unique since the constant terms cancel.
+
+\head{Axis directions.} Isogonal conjugation sends the circumcircle to the line at infinity.
+The tangent at a nonvertex \(Q\) therefore maps to a circumconic tangent to that line, with axis
+direction \(n\) obtained by reflecting \(PQ\) across \(PI\) [1, p.~3, (6)]. Measure angles from
+\(\overrightarrow{OQ}\) and let
+\(\theta=\arg(P-O)\). The chord has angle \(\theta/2+\pi/2\) modulo \(\pi\), using the tangent at \(P=Q\).
+Thus the reflected angle satisfies
+\[
+ \alpha=2\arg(P-I)-\theta/2-\pi/2,\qquad
+ \frac{d\alpha}{d\theta}=\frac12+\frac{R^2-d^2}{|P-I|^2}>0 .
+\]
+As \(P\) circles \(I\), \(\alpha\) increases by \(3\pi\), giving each direction three times.
+For vertex angles \(\theta_1,\theta_2,\theta_3\), reflection interchanges the two sides at each
+vertex, giving the same \(\alpha=(\theta_1+\theta_2+\theta_3)/2+\pi/2\bmod\pi\) at all three.
+Thus directions correspond bijectively to triangles, with \(n\perp e\) exactly at the triangle through \(Q\).
+
+\head{The directrix.} Put \(A=ae\), \(D=IQ\), \(\beta=\arg(Q-I)\), so \(\arg e=2\beta\).
+Choose \(n\) of unit length. Reflection fixes \(I\), so at each vertex \(P\), writing \(x_P=e\cdot P\),
+\[
+ |P|^2-(n\cdot P)^2=\dist(I,PQ)^2
+ =D^2\cos^2(\theta/2-\beta)=D^2/2+2a\,e\cdot(P-O).
+\]
+At \(P=Q\) the last expression is \((2a+r)^2\), since \(x_Q=D\cos\beta=2a+r\) by Euler's
+identity. Hence it equals \(2ax_P+r(2a+r)\). Rearranging gives
+\[
+ |P-A|^2-(n\cdot P)^2=(a+r)^2.
+\]
+With \(b=(a+r)^2/(2n\cdot A)\) this reads \(|P-(A-bn)|^2=(n\cdot P+b)^2\).
+This parabola has focus \(A-bn\) and directrix \(n\cdot X+b=0\). It is nondegenerate
+since \(n\cdot A\ne0\). It is the required circumparabola because the axis direction fixes
+the quadratic part up to scale and the three vertices determine the affine terms.
+
+\head{Tangency.} For \(n=(1,h)/\sqrt{1+h^2}\), \(h\in\R\), the directrix is
+\(q_h(x,y)=x+hy+k(1+h^2)=0\). The points \(C(t)=(k(t^2-1),-2kt)\) cover the stated parabola
+and \(q_h(C(t))=k(t-h)^2\), proving exact tangency and completeness. \hfill\(\square\)
+
+For \(d=0\), \(k=9R/8\). For \(R=1\), \(d=1/2\), \(IQ=3/2\) [2], \(k=25/32\), giving \(256y^2-800x-625=0\).
+\vfill
+{\color{ink}\hrule}\smallskip
+\begingroup\footnotesize
+\setlength{\parskip}{3pt}
+\hangindent=1.6em [1]\enspace B.~Odehnal and D.~Reznik, \emph{Circumparabolas in Chapple's Porism},
+in L.-Y.~Cheng (ed.), \emph{ICGG 2022}, Lecture Notes on Data Engineering and Communications Technologies
+\textbf{146}, Springer, 2023, pp.~47--58.
+\href{https://doi.org/10.1007/978-3-031-13588-0_4}{doi:10.1007/978-3-031-13588-0\_4}.
+Page references follow the \href{https://sodwana.uni-ak.ac.at/geom/mitarbeiter/odehnal/publ/cpcp.pdf\#page=11}{author's PDF}, pp.~2--3, 11.\par
+\hangindent=1.6em [2]\enspace N.~Perry, \emph{Two conjectures and seven challenges on Poncelet parabolas},
+\href{https://github.com/luckyseoul/poncelet-parabolas/blob/195e06fb99cb3d26581afd9735a7593004e61995/poncelet-parabolas.tex\#L91-L146}{\S\S3--4, Theorems 2--3} (ellipse case) and
+\href{https://github.com/luckyseoul/poncelet-parabolas/blob/195e06fb99cb3d26581afd9735a7593004e61995/CHANGES.md\#L64-L71}{\texttt{CHANGES.md}, lines 64--71}, commit \texttt{195e06f}.\par
+\textbf{AI assistance.} OpenAI ChatGPT assisted with the proof, symbolic and numerical checks, and writing.
+\endgroup
+\end{document}

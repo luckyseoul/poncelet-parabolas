@@ -4,6 +4,10 @@ Research note, 17 December 2026 · [PDF](poncelet-parabolas.pdf) · [LaTeX sourc
 
 **Draft. The proofs have not been peer reviewed.**
 
+**Standalone correction, 25 December 2026** · [One-page PDF](notes/directrix/directrix-theorem.pdf) · [LaTeX and verification scripts](notes/directrix/)
+
+For every admissible circle pair and fixed pivot, the directrices envelop a parabola focused at the incenter. This corrects the remark following Theorem 7 in Odehnal and Reznik. Their theorem about the vertex locus is unaffected.
+
 ## Credit
 
 The two conjectures and seven challenges answered here were posed by Dan Reznik and Ronaldo Garcia in *Poncelet parabola pirouettes* (International Journal of Geometry, 2023; arXiv:2110.06356). The vertex formula that drives every proof is from Ronaldo A. Garcia and Liliana G. Gheorghe, *Poncelet pairs via isogonal conjugacy* (Aequationes Mathematicae, 2026). The focus line in Challenges 3 and 4 follows Boris Odehnal and Dan Reznik, *Circumparabolas in Chapple's porism* (ICGG 2022). The same vertex formula appears in Garcia, Helman and Reznik (arXiv:2409.19464), and the winding argument uses the Blaschke-product view of Daepp, Gorkin and Mortini (Amer. Math. Monthly, 2002). This note completes the last elements of their work.
