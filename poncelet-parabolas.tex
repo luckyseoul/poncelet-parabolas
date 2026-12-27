@@ -37,7 +37,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\textcolor{navy}{\textbf{Plane geometry}\quad Poncelet parabolas}}
-\fancyhead[R]{\small\sffamily\textcolor{slate}{Research draft\quad 17 December 2026}}
+\fancyhead[R]{\small\sffamily\textcolor{slate}{Research draft\quad Version 2\quad 27 December 2026}}
 \fancyfoot[L]{\small\sffamily\textcolor{slate}{Nicholas Perry}}
 \fancyfoot[R]{\small\sffamily\textcolor{navy}{\thepage}}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height 0.4pt\hfill}}
@@ -55,7 +55,7 @@
 Nicholas Perry\qquad\href{https://orcid.org/0009-0006-4412-4445}{ORCID 0009-0006-4412-4445}\hfill Independent researcher, Council Bluffs, Iowa
 \vspace{0.3em}
 
-\lab{Abstract.}Let a triangle slide with its vertices on a circle and its sides tangent to a fixed, strictly nested ellipse. We prove that the Simson lines for each fixed circle point meet at a point tracing a concentric ellipse, and that the directrices of the circumparabolas from a fixed tangent envelop a parabola. These are Conjectures~1 and~2 of Reznik and Garcia~[1]. We also give explicit loci for Challenges~1--7. We take closures at isolated degeneracies.
+\lab{Abstract.}Let a triangle slide with its vertices on a circle and its sides tangent to a fixed, strictly nested ellipse. We prove that the Simson lines for each fixed circle point meet at a point tracing a concentric ellipse, and that the directrices of the circumparabolas from a fixed tangent envelop a parabola. These are Conjectures~1 and~2 of Reznik and Garcia~[1]. We also give explicit loci for Challenges~1--7. In Challenge~1 the Simson lines of the inparabolas envelop a Steiner deltoid, a curve of class three. We take closures at isolated degeneracies.
 
 \begin{center}
 \includegraphics[width=\linewidth]{figures/fig1_simson_directrix.pdf}
@@ -131,7 +131,7 @@ Write $X_0=-k(1+v^2)$, $Y_0=2kuv$, $L=ku^2>0$. As $\lambda$ varies, $n$ visits e
 \end{equation}
 This proves the full envelope, including nondegeneracy. \hfill$\square$
 
-The tangent at $p$ stays fixed. If the remark on cubic directrix envelopes after Theorem~7 in [3] is read as referring to this family, the explicit tangency above corrects it.
+In [3, Section~2], write $T_{\mathrm{OR}},U_{\mathrm{OR}}$ for the parameters called $T,U$ there. The first selects the Chapple triangle and the second selects the tangency point $Q$ on the fixed circumcircle. The proof of [3, Theorem~7] varies $T_{\mathrm{OR}}$ with $U_{\mathrm{OR}}$ fixed. This is precisely the bicentric specialization $f=g$ of our fixed-tangent construction. The subsequent remark assigning degree three to the directrix envelope therefore requires correction: \eqref{eq:env} gives a nondegenerate parabola. This correction concerns the directrix-envelope remark; the vertex-locus assertion of [3, Theorem~7] is separate.
 
 \section{Challenge 5: where the focus goes}
 
@@ -299,19 +299,50 @@ w\cdot\Bigl(z-Ap+\tfrac12(a^2+b^2)d_0\Bigr)=0,\qquad F=Ap+\frac{b^2-a^2}{4}\Bigl
 \]
 As $w$ covers all directions in closure, the directrices concur at $Ap-(a^2+b^2)d_0/2$. The foci trace a circle centered at $Ap+(b^2-a^2)\cj{d_0}/4$. Its center traces an ellipse of semiaxes $(3a^2+b^2)/(4a)$ and $(3b^2+a^2)/(4b)$. When $a=b$ the focus circle collapses to $Ap$. \hfill$\square$
 
-\head{A companion to Challenge 1: the vertex tangents}
-The preceding calculation also gives the envelope of the Simson lines, which are the vertex tangents of the inparabolas. Put $m=w/|w|=e^{i\theta}$ into \eqref{eq:fam} for each triangle and use $X=w\cdot d_0$. The tangent $m\cdot z=H(\theta)$ and its contact with the envelope are given by
+\head{The Simson lines: a deltoid}
+Challenge~1 also asks for the envelope of the Simson lines, which are the vertex tangents of the inparabolas. The directrices collapse to a point because \eqref{eq:FB} is linear in $X$. The vertex tangents keep the full cubic dependence on the normal, and their envelope is a curve of class three.
+
+\begin{thmbox}
+\lab{Theorem 7 (Challenge 1 of [1], Simson lines).}Let $a>b$. Over the homothetic family, the Simson lines of the inparabolas with Brianchon point $Ap$ envelop a Steiner deltoid, a tricuspid quartic of class three. Its center $z_0$ and inradius $\rho$ are
 \[
-H(\theta)=m\cdot Ap-\tfrac12(m\cdot d_0)(m^TAA^Tm),\qquad z(\theta)=m\bigl(H(\theta)+iH'(\theta)\bigr).
+z_0=Ap-\frac{a^2+b^2}{4}\,d_0-\frac{a^2-b^2}{8}\,\cj{d_0},\qquad \rho=\frac{a^2-b^2}{8}\,|d_0| ,
 \]
-This follows by differentiating the line equation at fixed $z$. In particular when $A=aI$, the envelope is the point $ap/2$.
+and its cusps are $z_0+3\rho u$ with $u^3=d_0/|d_0|$. As $p=e^{i\varphi}$ varies, $z_0$ traces the concentric conic $\bigl(\tfrac{5a^2-b^2}{8a}\cos\varphi,\ \tfrac{5b^2-a^2}{8b}\sin\varphi\bigr)$, a segment when $a^2=5b^2$. When $a=b$ the deltoid collapses to the point $ap/2$.
+\end{thmbox}
+
+\head{Proof}
+In \eqref{eq:fam} the vertex corresponds to $h=0$, so the vertex tangent has unit normal $m=w/|w|$. With $X=w\cdot d_0=|w|\,(m\cdot d_0)$ its equation is $m\cdot z=H(m)$, where
+\[
+H(m)=m\cdot Ap-\tfrac12(m\cdot d_0)\,(m^TAA^Tm).
+\]
+As the triangle varies, $n$ and hence $m$ take every direction, the omitted one in closure. Put $m=e^{i\theta}$, $\alpha=(a^2+b^2)/2$, $\beta=(a^2-b^2)/2$. Then $m^TAA^Tm=\alpha+\beta\cos2\theta$ and $m\cdot d_0=\Re(\cj{d_0}e^{i\theta})$. The product rule $\cos2\theta\,\Re(\cj{d_0}e^{i\theta})=\tfrac12\Re(\cj{d_0}e^{3i\theta})+\tfrac12\Re(d_0e^{i\theta})$ separates the harmonics:
+\begin{equation}\label{eq:deltoid}
+H=m\cdot z_0-\rho\cos(3\theta-\psi),\qquad \psi=\arg d_0 .
+\end{equation}
+The first term translates by $z_0$. For the second, the contact point $m(H+iH')$ becomes, after $\theta=\theta'+\psi/3$,
+\[
+z-z_0=-\rho\,e^{i\psi/3}\bigl(2e^{-2i\theta'}-e^{4i\theta'}\bigr).
+\]
+This is the hypocycloid traced by a circle of radius $\rho$ rolling inside one of radius $3\rho$. Its velocity vanishes exactly when $e^{6i\theta'}=-1$, giving the three cusps $z_0+3\rho e^{i\psi/3}\{1,\omega,\omega^2\}$, $\omega=e^{2\pi i/3}$. Its nearest points to $z_0$ lie at distance $\rho$. In coordinates $x+iy=(z-z_0)e^{-i\psi/3}$ it is the quartic
+\[
+(x^2+y^2)^2+18\rho^2(x^2+y^2)-8\rho(x^3-3xy^2)-27\rho^4=0 .
+\]
+
+Class three: with $t=e^{i\theta}$, a point $z$ lies on the tangent with normal $m$ when $(\cj{v}t^4+vt^2)/2+\rho(e^{-i\psi}t^6+e^{i\psi})/2=0$, where $v=z-z_0$. This is a cubic in $t^2$, and $\pm t$ give the same line, so three tangents pass through a generic point. Homogenizing, the line coordinates are $(c\,q,\ s\,q,\ -\hat H)$ with $q=c^2+s^2$ and $\hat H$ the cubic form of $H$. Their only possible common zeros are the isotropic directions, and there $\hat H(1,\pm i)=-\tfrac{a^2-b^2}{2ab}(b\,p_x\pm i\,a\,p_y)\neq0$ for $a\neq b$. So the dual curve is a rational cubic. Its node is the line at infinity, which touches the deltoid at the two circular points.
+
+Substituting $p=(\cos\varphi,\sin\varphi)$ in $z_0$ gives the conic of centers. For $a=b$, $\rho=0$ and $z_0=ap-\tfrac a2p=ap/2$. \hfill$\square$
+
+\begin{center}
+\includegraphics[width=\linewidth]{figures/fig3_simson_deltoid.pdf}
+\end{center}
+\src{Gray lines are Simson lines of the inparabolas with Brianchon point $Ap$ over the homothetic family. They envelop the red deltoid centered at $z_0$. One triangle of the family is drawn in blue.}
 
 \section{Challenge 7: the isotomic envelope}
 
 Keep the homothetic pair. Now $Ap$ is the contact of a fixed tangent to the outer ellipse. Its isotomic image with respect to each triangle is a circumparabola.
 
 \begin{thmbox}
-\lab{Theorem 7 (Challenge 7 of [1]).}Over the homothetic family, the directrices of the isotomic circumparabolas of the tangent at $Ap$ envelop a parabola whose directrix is parallel to that tangent and whose focus is
+\lab{Theorem 8 (Challenge 7 of [1]).}Over the homothetic family, the directrices of the isotomic circumparabolas of the tangent at $Ap$ envelop a parabola whose directrix is parallel to that tangent and whose focus is
 \[
 F_*=\frac{a^2-b^2}{8}\Bigl(\frac{p_x}{a},\,-\frac{p_y}{b}\Bigr).
 \]
@@ -339,16 +370,16 @@ As $|A^{-1}w|=1$ and $X=w\cdot d_0$, we obtain precisely the tangent family \eqr
 \[
 B=0,\qquad d=d_0=A^{-T}p,\qquad K=I+\tfrac18|A(ip)|^2A^{-T}A^{-1}.
 \]
-This positive definite $K$ gives a genuine parabola whose directrix is parallel to the original tangent. Using $|A(ip)|^2=a^2b^2|d_0|^2$ in \eqref{eq:FB} gives the envelope focus $F_*$ of Theorem~7. Thus the focus traces a concentric ellipse with semiaxes $(a^2-b^2)/(8a)$ and $(a^2-b^2)/(8b)$, or a single point for a circle. \hfill$\square$
+This positive definite $K$ gives a genuine parabola whose directrix is parallel to the original tangent. Using $|A(ip)|^2=a^2b^2|d_0|^2$ in \eqref{eq:FB} gives the envelope focus $F_*$ of Theorem~8. Thus the focus traces a concentric ellipse with semiaxes $(a^2-b^2)/(8a)$ and $(a^2-b^2)/(8b)$, or a single point for a circle. \hfill$\square$
 
 \head{Numerical checks}
-Every formula above, the degrees six and four, and the signs in the table were reproduced numerically and, for the degrees, by exact resultants. The scripts are in the repository accompanying this note.
+Every formula above, the degrees six and four, and the signs in the table were reproduced numerically and, for the degrees, by exact resultants. For Theorem~7 the support function was recovered from the inparabolas built directly in barycentric coordinates, and the harmonic split \eqref{eq:deltoid}, the cusps, the inradius and the quartic were checked exactly or to about $10^{-13}$. The scripts are in the repository accompanying this note.
 
 \section*{References}
 {\small\begin{enumerate}\setlength{\itemsep}{1pt}
 \item[{[1]}] D.~Reznik and R.~Garcia. Poncelet parabola pirouettes. \emph{International Journal of Geometry} 12(1), 93--116 (2023). arXiv:2110.06356. Numbering follows arXiv version~5, pp.~11--17.
-\item[{[2]}] R.~A.~Garcia and L.~G.~Gheorghe. Poncelet pairs via isogonal conjugacy. \emph{Aequationes Mathematicae} 100, 31 (2026). doi:10.1007/s00010-026-01274-w.
-\item[{[3]}] B.~Odehnal and D.~Reznik. Circumparabolas in Chapple's porism. In \emph{ICGG 2022, Proc. 20th Intl. Conf. Geometry and Graphics}, Springer, 47--58 (2022).
+\item[{[2]}] R.~A.~Garcia and L.~G.~Gheorghe. Poncelet pairs via isogonal conjugacy. \emph{Aequationes Mathematicae} 100, article~31 (2026). \url{https://doi.org/10.1007/s00010-026-01274-w}.
+\item[{[3]}] B.~Odehnal and D.~Reznik. Circumparabolas in Chapple's porism. In L.-Y.~Cheng (ed.), \emph{ICGG 2022---Proceedings of the 20th International Conference on Geometry and Graphics}, Lecture Notes on Data Engineering and Communications Technologies, vol.~146, Springer, Cham, 47--58 (2023). \url{https://doi.org/10.1007/978-3-031-13588-0_4}.
 \item[{[4]}] R.~A.~Garcia, M.~Helman and D.~Reznik. Harmonious loci of Poncelet triangles about the incircle and their degeneracies. arXiv:2409.19464 (2024--2025), Theorem~1.
 \item[{[5]}] U.~Daepp, P.~Gorkin and R.~Mortini. Ellipses and finite Blaschke products. \emph{Amer. Math. Monthly} 109, 785--794 (2002).
 \end{enumerate}\par}

@@ -1,0 +1,11 @@
+a=1.0 b=0.6 phi=0.808: envelope implicit degree 4
+a=1.0 b=0.6 phi=3.137: envelope implicit degree 4
+a=1.0 b=0.6 phi=3.779: envelope implicit degree 4
+max error support: 6.88e-15
+max error decomp: 7.22e-16
+max error cusp: 2.40e-07
+max error incircle: 4.61e-08
+max error centre_ellipse: 2.22e-16
+exact identity (homogeneous cubic) holds: True
+Hh(1,i) = -(a - b)*(a + b)*(I*a*p2 + b*p1)/(2*a*b)
+max relative residual of implicit quartic: 1.20e-13

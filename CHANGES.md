@@ -1,4 +1,24 @@
-# Two conjectures and seven challenges on Poncelet parabolas: changes from the uploaded draft
+# Two conjectures and seven challenges on Poncelet parabolas: changes
+
+# Version 2 (27 December 2026)
+
+## Challenge 1, the Simson-line half: a deltoid, not a parametrization
+Challenge 1 asks for the envelope of the directrix and/or the Simson line over the homothetic family with a fixed Brianchon point. Version 1 answered the directrix half (the directrices are concurrent, a degenerate envelope coming from a quadratic form) and left the Simson-line half as a bare support-function parametrization. That envelope is governed by a cubic: its support function is a homogeneous cubic in the normal. Version 2 adds **Theorem 7**:
+
+- the Simson lines envelop a **Steiner deltoid** (tricuspid quartic of class three) with center z₀ = Ap − (a²+b²)d₀/4 − (a²−b²)d̄₀/8 and inradius ρ = (a²−b²)|d₀|/8, where d₀ = A⁻ᵀp;
+- its cusps are z₀ + 3ρu with u³ = d₀/|d₀|, and its implicit equation in centered rotated coordinates is (x²+y²)² + 18ρ²(x²+y²) − 8ρ(x³−3xy²) − 27ρ⁴ = 0;
+- as p moves, z₀ traces the concentric conic ((5a²−b²)cos φ/(8a), (5b²−a²)sin φ/(8b)); for a = b the deltoid collapses to the point ap/2 (the special case stated in version 1).
+
+The proof splits the support function into its first and third harmonics; the class-three claim follows because the homogenized line coordinates have no common zero when a ≠ b. No result of version 1 changes. Former Theorem 7 (Challenge 7) is now Theorem 8.
+
+- New figure: `figures/fig3_simson_deltoid.pdf/png` (script `figures/fig3_simson_deltoid.py`).
+- New check: `scripts/c8_ch1_deltoid.py` (output in `scripts/out/`). It rebuilds each inparabola from its Brianchon point in barycentric coordinates and recovers the vertex tangent independently (max error 7e-15), checks the harmonic split exactly with SymPy, the cusps, the inradius, the center conic and the implicit quartic (relative residual 1e-13), and the implicit degree 4.
+- Abstract and header updated (Version 2, 27 December 2026).
+
+## Amendments from the 19 December reference checks, now applied
+The three LaTeX amendments recorded below were applied verbatim: the final paragraph of Section 3 (the Odehnal–Reznik directrix remark, which also removes the stray sentence about the tangent at p), and bibliography items [2] and [3].
+
+# Version 1: changes from the uploaded draft
 
 ## Review result
 Every formula, sign and degree in the uploaded draft was reproduced. Numerical checks agree to about 10⁻⁹ or better; the degrees (6 and 6 in Challenges 3 and 4, 4 in Challenge 5, 4 in Challenge 6) were confirmed exactly with computer algebra. No mathematical errors were found. Scripts and outputs are in `scripts/`.
@@ -74,7 +94,7 @@ Exact symbolic checks confirmed the general resultant
 `Res_h(q,dq/dh)=-k*u^2*((Y-2*k*u*v)^2-4*k*u^2*(X+k*(1+v^2)))`,
 the contact-point substitution, the concurrence identity, and the source-coordinate example. No change to Theorem 2 or its proof is needed.
 
-### Exact LaTeX amendments, not applied
+### Exact LaTeX amendments (applied in version 2)
 
 **1. Replace the final paragraph of Section 3**, beginning “The tangent at $p$ stays fixed.”, with:
 
@@ -115,7 +135,7 @@ Technologies, vol.~146, Springer, Cham, 47--58 (2023).
 \url{https://doi.org/10.1007/978-3-031-13588-0_4}.
 ```
 
-The existing Theorem 4 citation needs no amendment. The first replacement also resolves the previously flagged standalone tangent sentence. These three replacements are recorded here only; they have not been applied to `poncelet-parabolas.tex` or regenerated into `poncelet-parabolas.pdf`.
+The existing Theorem 4 citation needs no amendment. The first replacement also resolves the previously flagged standalone tangent sentence. These three replacements were applied in version 2.
 
 ## Layout and author block
 - Author line under the title: Nicholas Perry, ORCID 0009-0006-4412-4445 (linked), Independent researcher, Council Bluffs, Iowa. PDF metadata names the author and title.
