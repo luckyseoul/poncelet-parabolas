@@ -4,11 +4,13 @@ Research note, version 2, 27 December 2026 (version 1: 17 December 2026) · [PDF
 
 **Draft. The proofs have not been peer reviewed.**
 
-**Standalone correction, 25 December 2026** · [Seven-page PDF](notes/directrix/directrix-theorem.pdf) · [LaTeX and verification scripts](notes/directrix/)
+**Standalone correction, 29 December 2026** · [Eight-page PDF](notes/directrix/directrix-theorem.pdf) · [LaTeX and verification scripts](notes/directrix/)
 
 The correction proves that the directrices envelop a parabola focused at the incenter. For nonconcentric circles the cusps trace a sextic. An exact counterexample disproves the proposed two-ellipse porism on page 9 of Odehnal and Reznik.
 
 **Corrected porism.** Replace the outer ellipse with the traced cusp oval. For a centered, aligned inner ellipse, one enclosing Steiner deltoid with three tangencies forces a unique placement from every starting cusp. Pages 5–7 give the construction, uniqueness proof and a counterexample if two additional crossings are allowed. The [verification script](notes/directrix/check_sextic_porism.py) checks the algebra.
+
+**Rotated, off-center ellipse.** Page 8 shows that dropping both restrictions breaks the converse even with three internal tangencies. On $S(q)=3q-q^3/2$, the cusp $5/2$ works and $-5/2$ is impossible. The [exact verifier](notes/directrix/check_rotated_porism.py) checks the contacts and both cusp-radius bounds.
 
 ## Credit
 

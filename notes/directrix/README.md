@@ -1,6 +1,6 @@
 # Directrices and cusp loci in Chapple’s porism
 
-Nicholas Perry · 25 December 2026 · [Seven-page PDF](directrix-theorem.pdf) · [LaTeX source](directrix-theorem.tex)
+Nicholas Perry · 29 December 2026 · [Eight-page PDF](directrix-theorem.pdf) · [LaTeX source](directrix-theorem.tex)
 
 This standalone correction concerns [Odehnal and Reznik, *Circumparabolas in Chapple’s Porism*](https://doi.org/10.1007/978-3-031-13588-0_4). The first column refers to this correction. Citations to the paper use the author-hosted PDF. The [deposited manuscript](../../poncelet-parabolas.pdf) is unchanged.
 
@@ -12,6 +12,7 @@ This standalone correction concerns [Odehnal and Reznik, *Circumparabolas in Cha
 | p. 5 | Corrected porism | Every point of the traced oval starts a deltoid with three smooth internal tangencies. Only the cusps meet the outer oval. |
 | p. 6 | Converse and uniqueness | For a strictly nested ellipse centered at the origin with horizontal major axis, one enclosing placement forces the matching semiaxes and a unique deltoid from every starting cusp. The circular case is included. |
 | p. 7 | Counterexample if additional crossings are allowed | On $C(q)=555q-147q^3$ with inner semiaxes $382,62$, the start $702i$ permits three tangencies and two crossings. No deltoid starting at $408$ has three tangencies. |
+| p. 8 | Rotated, off-center ellipse | On $S(q)=3q-q^3/2$, the start $5/2$ gives three internal tangencies to the ellipse centered at $-1/2-i/4$ with semiaxes $5/4,3/4$ rotated by $45^\circ$. The opposite start $-5/2$ is impossible because its distance from the center is $\sqrt{65}/4$, below the minimum enclosing cusp radius $11/4$. |
 
 ## Construct the deltoid
 
@@ -35,6 +36,7 @@ python3 notes/directrix/check_exact.py
 python3 notes/directrix/check_sextic.py
 python3 notes/directrix/check_porism.py
 python3 notes/directrix/check_sextic_porism.py
+python3 notes/directrix/check_rotated_porism.py
 python3 notes/directrix/check_numeric.py
 ```
 
@@ -42,9 +44,10 @@ python3 notes/directrix/check_numeric.py
 - [Cusp sextic](check_sextic.py) checks 26 exact identities, including the specialized axis equation, cusp derivatives, critical factors, regular contacts, ellipse discrepancy, rational inverse, generic line pullback and an independent elimination by resultant.
 - [Starting cusps](check_porism.py) checks 12 exact identities and inequalities for the two placements, including the double contacts, equilateral constraint and separation.
 - [Corrected porism](check_sextic_porism.py) checks 33 exact identities and conditions for the construction, containment, classification of tangent deltoids, uniqueness and the crossing counterexample. This includes the 56 positive coefficients certifying outer containment on page 7.
+- [Rotated ellipse](check_rotated_porism.py) runs 32 exact checks for page 8, including outer containment, the three double contacts, regularity and the radius bounds for both branches of the tangency classification.
 - [Numerical check](check_numeric.py) reconstructs the isogonal conic in barycentric coordinates and extracts its directrix independently. With seed 9070, 495 of 500 draws passed. Five were skipped because a vertex lay within $10^{-4}R$ of the pivot tangent. The maximum relative discrepancy was about $1.27 \times 10^{-13}$ against a tolerance of $10^{-7}$.
 
-The four symbolic scripts run 83 exact checks. All five scripts exit with a nonzero status on failure. The [reference output](verification.txt) records one run. Floating-point results may vary slightly. The geometric arguments for coverage, degree and uniqueness are in the note.
+The five symbolic scripts run 115 exact checks. All six scripts exit with a nonzero status on failure. The [reference output](verification.txt) records one run. Floating-point results may vary slightly. The geometric arguments for coverage, degree and uniqueness are in the note.
 
 ## Rebuild the PDF
 

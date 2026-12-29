@@ -21,7 +21,7 @@
 \newcommand{\re}{\operatorname{Re}}
 \newcommand{\unit}{\mathbb T}
 \newcommand{\start}[2]{\clearpage\pdfbookmark[0]{#2}{note#1}%
-{\small\sffamily\bfseries\color{teal}NICHOLAS PERRY\hfill #1\quad / \quad 07}\par
+{\small\sffamily\bfseries\color{teal}NICHOLAS PERRY\hfill #1\quad / \quad 08}\par
 {\sffamily\bfseries\LARGE\color{ink}#2}\barline}
 \newcommand{\footline}[1]{\par\vfill{\color{ink}\hrule}\smallskip{\footnotesize #1\par}}
 \begin{document}
@@ -30,12 +30,12 @@
 \setlength{\belowdisplayskip}{5pt}
 \setlength{\abovedisplayshortskip}{3pt}
 \setlength{\belowdisplayshortskip}{4pt}
-{\sffamily\bfseries\color{accent}\small CORRECTION NOTE\hfill 01\quad / \quad 07}\par
+{\sffamily\bfseries\color{accent}\small CORRECTION NOTE\hfill 01\quad / \quad 08}\par
 {\sffamily\bfseries\color{ink}\LARGE Directrices and cusp loci in Chapple's porism}\par
-{\sffamily Nicholas Perry\quad\textcolor{ink}{\small Independent researcher, Council Bluffs, Iowa}\hfill\small 25 December 2026}\barline
+{\sffamily Nicholas Perry\quad\textcolor{ink}{\small Independent researcher, Council Bluffs, Iowa}\hfill\small 29 December 2026}\barline
 We correct the remark after Theorem~7 and the cusp locus in Theorem~6 of
 Odehnal and Reznik [1]. Their proposed porism fails for ellipses. On the cusp oval,
-one enclosing deltoid tangent three times gives a unique placement from every point.
+the converse holds for centered, aligned ellipses and fails in general (\S7).
 
 \head{1. Fixed-pivot directrices [1, \src{11}{p.~11}].} Let the circumcircle \((O,R)\) and incircle \((I,r)\) satisfy
 \(d^2=R^2-2Rr\), where \(d=OI<R\). Fix any \(Q\) on the circumcircle. For each inscribed
@@ -502,4 +502,95 @@ Thus \(G<0\) off the cusps, whereas \(G>0\) throughout the unbounded exterior by
 \footline{The counterexample concerns only the weaker tangency condition. For the enclosing
 deltoids of pp.~5--6, the three smooth contacts are the only intersections with the ellipse.
 The companion script \texttt{check\_sextic\_porism.py} verifies the identities and the positivity check.}
+
+\start{08}{A rotated, off-center ellipse}
+\setlength{\parskip}{6pt}
+\head{7. Counterexample to the unrestricted converse.}
+Allow the inner ellipse to have arbitrary center and orientation. One enclosing placement
+with three internal tangencies then need not give a placement from every point of the
+sextic oval. For \(q\in\unit\), take
+\[
+ S(q)=3q-\tfrac12q^3,\qquad D(q)=-\tfrac12+2q+q^{-2},\qquad
+ C=-\tfrac12-\tfrac i4,\qquad U=e^{i\pi/4}.
+\]
+Let \(E\) be the filled ellipse centered at \(C\) with semiaxes \(5/4,3/4\) in the
+directions \(U,iU\), respectively. Write \(w=(z-C)/U=X+iY\) and put
+\(F(z)=16X^2/25+16Y^2/9-1\), so \(E=\{F\le0\}\).
+
+\begin{minipage}[c]{.385\linewidth}
+\centering
+\begin{tikzpicture}[x=.84cm,y=.84cm,line join=round]
+\draw[ring!32] (-3.02,0)--(3.02,0) (0,-3.68)--(0,3.68);
+\draw[ring,line width=1pt] plot[domain=0:360,samples=361,variable=\t]
+ ({3*cos(\t)-.5*cos(3*\t)},{3*sin(\t)-.5*sin(3*\t)});
+\begin{scope}[shift={(-.5,-.25)},rotate=45]
+\filldraw[fill=teal!9,draw=teal,line width=.9pt] (0,0) ellipse[x radius=1.25,y radius=.75];
+\draw[teal!48,densely dashed] (-1.25,0)--(1.25,0) (0,-.75)--(0,.75);
+\end{scope}
+\draw[ink,line width=1.1pt] plot[domain=0:360,samples=361,variable=\t]
+ ({-.5+2*cos(\t)+cos(2*\t)},{2*sin(\t)-sin(2*\t)});
+\foreach \x/\y in {2.5/0,-2/2.598076,-2/-2.598076} \fill[ink] (\x,\y) circle[radius=2pt];
+\foreach \x/\y in {-1.527712/-.663547,-.306742/-1.052435,.271954/.715983}
+ \filldraw[draw=white,fill=teal,line width=.45pt] (\x,\y) circle[radius=2.45pt];
+\draw[rust,densely dashed] (-2.5,0)--(-.5,-.25);
+\fill[rust] (-2.5,0) circle[radius=2pt] node[above left,text=rust] {\small \(P\)};
+\fill[rust] (-.5,-.25) circle[radius=1.5pt] node[right,text=rust] {\small \(C\)};
+\node[above right,text=ink] at (2.5,0) {\small \(\tfrac52\)};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.604\linewidth}
+\setlength{\parskip}{4pt}
+\head{A placement at \(5/2\).}
+This is the deltoid of \S4 with \(\rho=1/2,\ \lambda=-1\). Its cusps are
+\(D(q)=S(q)\) for \(q^3=1\), namely \(5/2\) and \(-2\pm3\sqrt3\,i/2\).
+The disk estimate in \S4 puts every other point strictly inside the oval.
+
+The same deltoid also fits a second ellipse. In the coordinates of \(E\), set \(q=Uv\).
+Since \(U^{-3}=-U\),
+\[
+ \frac{D(Uv)-C}{U}=2v+U\bigl(\tfrac14-v^{-2}\bigr).
+\]
+This is the construction of \S4 with \(\rho=1/4\) and \(\lambda=U\).
+It encloses \(E\) and has three regular contacts, shown in green.
+\end{minipage}
+
+\head{Outer containment.} Explicitly, for \(v,q\in\unit\) the disk estimate reads
+\[
+ |S(v)-2q|^2-|D(q)-2q|^2
+ =|v-q|^2\big[6-\re(2v^2+vq)\big]\ge 3|v-q|^2 .
+\]
+Since \(S\) winds once around zero and \(|S|\ge5/2\), the disk centered at \(2q\)
+through \(D(q)\) lies in the closed oval and meets its boundary only at \(S(q)\).
+Equality \(D(q)=S(q)\) requires \((q^3-1)(q^2-2)=0\), hence \(q^3=1\).
+
+\head{Exact contact points.} For an independent check set \(q(t)=(1+it)/(1-it)\)
+and \(f(t)=t^3+12t^2+t-4\). Substitution gives
+\[
+ F(D(q(t)))=\frac{64(2t^2+t+2)\,f(t)^2}{225(1+t^2)^4},
+ \qquad F(D(-1))=\frac{128}{225}.
+\]
+The quadratic is positive. The values of \(f\) at \(-12,-11,-1,0,1\) are
+\(-16,106,6,-4,10\). Thus the three contacts are \(D(q(t))\) for the unique
+roots in \((-12,-11),(-1,0),(0,1)\). Each zero of the residual is double.
+None is a cusp since \(q(t)^3=1\) requires \(t=0,\pm\sqrt3\), outside those intervals.
+The open ellipse misses the boundary and contains \(C\), which is inside the simple
+deltoid since \(D(q)-C=2q+q^{-2}+i/4\) winds once by \(1+1/4<2\).
+This also proves enclosure directly.
+
+\head{No placement at \(P=S(-1)=-5/2\).}
+Use only the tangency classification in \S5, in the \(w\)-plane.
+That calculation uses only the ellipse and the deltoid. Here
+\(A=(5/4+3/4)/2=1\) and \(B=(5/4-3/4)/2=1/4\).
+Three distinct regular tangencies force the local center to be \(b\lambda\)
+with \(\{r,b\}=\{1,1/4\}\), and enclosure selects \(r=1\).
+At a cusp \(v^3=-\lambda\), so each candidate cusp \(Z\) satisfies
+\[
+ \frac{Z-C}{U}=3v-\tfrac14v^3,\qquad
+ |Z-C|\ge 3-\tfrac14=\tfrac{11}{4},\qquad
+ \boxed{\quad |P-C|=\bigl|-2+\tfrac i4\bigr|=\tfrac{\sqrt{65}}4<\tfrac{11}4.\quad}
+\]
+Even if crossings were allowed, the other branch \((r,b)=(1/4,1)\) gives
+\(|Z-C|\le 3/4+1=7/4<|P-C|\). Neither branch permits \(P\). \hfill\(\square\)
+\footline{This example drops both restrictions together. The centered, aligned converse in \S5 is unchanged.\par
+Verification with SymPy (32 exact checks): \texttt{python3 check\_rotated\_porism.py}.}
 \end{document}

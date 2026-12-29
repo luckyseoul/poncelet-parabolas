@@ -85,6 +85,40 @@ PASS  off-axis parameter gives a real cusp
 PASS  408 is impossible
 PASS  exact outer factorization
 PASS  all 56 coefficients positive
+=== check_rotated_porism.py ===
+PASS velocity factor
+PASS cusps on the oval
+PASS minimum outer radius
+PASS disk radius
+PASS outer disk separation
+PASS strict disk bound and interior centers
+PASS rotated frame is isometric
+PASS same deltoid in ellipse coordinates
+PASS center offset squared
+PASS deltoid radial bound
+PASS center strictly inside unit disk
+PASS rational chart on unit circle
+PASS ellipse residual
+PASS missing point q=-1
+PASS strictly positive factor
+PASS three sign changes
+PASS one root per interval by Sturm count
+PASS all three roots simple
+PASS cusp parameters
+PASS no contact is a cusp
+PASS exactly double contacts
+PASS normal n^2=lambda/q
+PASS signed offset
+PASS ellipse support polynomial
+PASS square comparison
+PASS possible scales
+PASS enclosure factor
+PASS swapped branch has a negative arc
+PASS cusp in local coordinates
+PASS sharp minimum squared radius
+PASS forbidden point lies on oval
+PASS both branches excluded
+32 exact checks passed.
 === check_numeric.py ===
 Seed 9070 | 500 draws | 495 checked | 5 skipped
 Maximum relative discrepancy 1.270095e-13 (threshold 1e-07)
